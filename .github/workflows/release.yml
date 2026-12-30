@@ -1,0 +1,45 @@
+name: Release Nayra
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.repository == 'FantoX/Nayra-MD' && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TAG: v0.1.${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Package the pushed commit with its release identity
+        run: |
+          set -euo pipefail
+          archive="Nayra-$TAG.zip"
+          printf '%s %s\n' "$TAG" "$GITHUB_SHA" > VERSION
+          git archive --format=zip -o "$archive" --add-file=VERSION "$GITHUB_SHA" -- . ':!VERSION'
+          unzip -p "$archive" VERSION | cmp - VERSION
+      - name: Publish the GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if existing=$(gh release view "$TAG" --json targetCommitish,isDraft); then
+            jq -e --arg sha "$GITHUB_SHA" '.targetCommitish == $sha' <<< "$existing" >/dev/null
+            if jq -e '.isDraft == false' <<< "$existing" >/dev/null; then
+              echo "$TAG already published for this commit"
+              exit 0
+            fi
+          else
+            gh release create "$TAG" --draft --target "$GITHUB_SHA" --title "Nayra $TAG" --generate-notes
+          fi
+          gh release upload "$TAG" "Nayra-$TAG.zip" --clobber
+          head=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          latest=false
+          if [[ "$head" == "$GITHUB_SHA" ]]; then latest=true; fi
+          gh release edit "$TAG" --draft=false --latest="$latest"

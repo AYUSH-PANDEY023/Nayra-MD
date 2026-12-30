@@ -1,0 +1,119 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#116149" />
+    <title>Nayra · Solitaire</title>
+    <link rel="icon" href="/play/solitaire/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/play/solitaire/theme.css" />
+    <link rel="stylesheet" href="/play/solitaire/game.css" />
+    <script type="module" src="/play/solitaire/game.js"></script>
+  </head>
+  <body>
+    <main class="solitaire-app">
+      <header class="game-header">
+        <a
+          class="game-wordmark"
+          href="/play/solitaire/"
+          aria-label="Nayra Solitaire"
+          >N<span aria-hidden="true">♠</span></a
+        >
+        <div>
+          <h1>Solitaire</h1>
+          <p id="connection">Open from your WhatsApp chat</p>
+        </div>
+        <button id="help" class="button secondary" type="button">
+          How to play
+        </button>
+      </header>
+      <p id="notice" class="game-notice" role="status" aria-live="polite"></p>
+      <button id="retry" class="button secondary" type="button" hidden>
+        Reconnect
+      </button>
+      <section id="access" class="game-access" aria-labelledby="access-title">
+        <span class="access-suits" aria-hidden="true"
+          >♠ <span>♥</span> ♣ <span>♦</span></span
+        >
+        <h2 id="access-title">Your table is waiting</h2>
+        <p id="access-text">
+          For saved browser play, send solitaire web in WhatsApp using your
+          bot's prefix, then open the Play Solitaire button.
+        </p>
+        <div id="approval" hidden>
+          <p>
+            Send this command in the <strong>same WhatsApp chat</strong> to
+            connect this browser:
+          </p>
+          <code id="approval-command"></code>
+          <button id="copy-approval" class="button primary" type="button">
+            Copy command
+          </button>
+          <p class="help">
+            Keep this code private. This page opens your table automatically
+            after confirmation.
+          </p>
+        </div>
+      </section>
+      <section id="game" aria-label="Your Solitaire game" hidden>
+        <div class="game-summary">
+          <p id="player"></p>
+          <p id="score"></p>
+          <p id="assistance"></p>
+        </div>
+        <div id="empty" class="game-access" hidden>
+          <h2>Deal your first hand</h2>
+          <p>
+            Draw one card at a time to learn, or draw three for a longer
+            challenge.
+          </p>
+          <div class="game-actions">
+            <button class="button primary" data-new="1" type="button">
+              Play Draw 1</button
+            ><button class="button secondary" data-new="3" type="button">
+              Play Draw 3
+            </button>
+          </div>
+        </div>
+        <section id="table" class="card-table" aria-label="Card table" hidden>
+          <div id="upper" class="upper-piles"></div>
+          <div id="tableau" class="tableau-piles"></div>
+          <p id="selection" class="selection-status" aria-live="polite">
+            Tap a face-up card, then a highlighted destination.
+          </p>
+        </section>
+        <div class="game-actions game-controls" aria-label="Game actions">
+          <button id="draw" class="button primary" type="button">Draw</button>
+          <button id="undo" class="button secondary" type="button">Undo</button>
+          <button id="redo" class="button secondary" type="button">Redo</button>
+          <button id="hint" class="button secondary" type="button">
+            Hint · practice
+          </button>
+          <button id="more" class="button secondary" type="button">More</button>
+        </div>
+        <p class="table-guide">
+          Build columns down in alternating colours. Only Kings fill empty
+          columns. Build foundations from Ace to King in the same suit.
+        </p>
+      </section>
+      <footer class="game-footer">
+        <span>Nayra · Saved with your bot</span
+        ><button id="disconnect" class="button quiet" type="button" hidden>
+          Disconnect browser
+        </button>
+      </footer>
+      <dialog
+        id="dialog"
+        aria-labelledby="dialog-title"
+        aria-describedby="dialog-text"
+      >
+        <h2 id="dialog-title"></h2>
+        <p id="dialog-text"></p>
+        <div id="dialog-actions" class="game-actions"></div>
+      </dialog>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,44 @@
+Legacy
+node_modules/
+.env
+.env.*
+!.env.example
+data/
+plugins/installed/
+output/
+coverage/
+.playwright-cli/
+*.log
+_tests
+dump/
+tests/
+prompt/
+
+# Owner-only tool for sealing the shared Groq key
+/scripts/seal-groq.js
+
+# Local working notes
+DESIGN.md
+OPERATIONS.md
+UX-CONTRACT.md
+docs/internal/
+
+# AI assistants, editors and knowledge-graph tools
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.agents/
+.claude/
+.codex/
+.cursor/
+.mcp.json
+.github/modernize/
+graphify-out/
+.obsidian/
+*.canvas
+*.base
+# Obsidian notes, folders and readmes, however the name is written
+*[Oo]bsidian*
+*OBSIDIAN*
+/knowledge/
+/vault/

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0b0e" />
+    <title>Player Desk · Project Nayra</title>
+    <link rel="icon" href="/nayra-favicon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/play/player/style.css" />
+    <script type="module" src="/play/player/app.js"></script>
+  </head>
+  <body>
+    <main class="player-desk">
+      <header>
+        <img
+          src="/nayra-logo.webp"
+          alt="Project Nayra"
+          width="54"
+          height="54"
+        />
+        <h1>Player Desk</h1>
+        <button id="sign-out" class="button secondary" type="button" hidden>
+          Sign out
+        </button>
+      </header>
+      <p id="notice" role="status" aria-live="polite">
+        Open your Player Desk link from WhatsApp.
+      </p>
+      <section id="verify" class="player-sheet" hidden>
+        <h2>Verify in WhatsApp</h2>
+        <p>
+          Send this command in the private chat where you asked for the link.
+        </p>
+        <code id="code"></code>
+        <button id="copy" type="button" class="button secondary">
+          Copy command
+        </button>
+      </section>
+      <div id="workspace" hidden>
+        <section class="player-sheet" aria-labelledby="views-label">
+          <h2 id="views-label">Your collection and progress</h2>
+          <div id="views" class="player-actions"></div>
+        </section>
+        <section class="player-sheet" aria-labelledby="activity-label">
+          <h2 id="activity-label">Activities and rewards</h2>
+          <div id="activities" class="player-actions"></div>
+        </section>
+        <section class="player-sheet" aria-labelledby="purchase-label">
+          <h2 id="purchase-label">Shop and market</h2>
+          <p>Browse the current stock before buying. Purchases use game NCR.</p>
+          <form id="purchase">
+            <label for="order">Purchase type</label>
+            <select id="order">
+              <option value="buy">Shop item</option>
+              <option value="buycard">Market card</option>
+            </select>
+            <label for="item">Item name, or a market number or card name</label>
+            <input id="item" maxlength="48" autocomplete="off" required />
+            <button class="button primary" type="submit">
+              Review purchase
+            </button>
+          </form>
+        </section>
+        <section
+          id="response-section"
+          class="player-sheet"
+          aria-labelledby="response-heading"
+        >
+          <h2 id="response-heading" tabindex="-1">Result</h2>
+          <div id="result" role="status" aria-live="polite">
+            Choose a view or activity.
+          </div>
+        </section>
+      </div>
+    </main>
+    <dialog id="confirm">
+      <form method="dialog">
+        <h2>Confirm purchase</h2>
+        <p id="purchase-description"></p>
+        <div class="player-actions">
+          <button class="button secondary" value="cancel" autofocus>
+            Cancel
+          </button>
+          <button class="button primary" value="buy">Buy with NCR</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

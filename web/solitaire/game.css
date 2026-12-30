@@ -1,0 +1,386 @@
+﻿.solitaire-app {
+  --game-table: #123f33;
+  --game-face: #fcfcf7;
+  --game-red: #ae263c;
+  --game-focus: #f3d885;
+  --card-step: clamp(25px, 4.8vw, 38px);
+  max-width: 960px;
+  margin: auto;
+  padding: max(12px, env(safe-area-inset-top))
+    max(8px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom))
+    max(8px, env(safe-area-inset-left));
+}
+.game-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 4px 16px;
+  border-bottom: 1px solid var(--color-line);
+}
+.game-header h1 {
+  font-size: 24px;
+  margin: 0;
+  line-height: 1.2;
+}
+.game-header p {
+  font-size: 13px;
+  color: var(--color-muted);
+  margin: 4px 0 0;
+}
+.game-header > .button {
+  margin-left: auto;
+}
+.game-wordmark {
+  font-size: 36px;
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: none;
+  line-height: 1;
+  position: relative;
+  padding-right: 12px;
+}
+.game-wordmark span {
+  font-size: 16px;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+.game-notice {
+  min-height: 28px;
+  margin: 10px 4px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.game-notice[data-error="true"] {
+  color: var(--color-danger);
+}
+.game-access {
+  max-width: 520px;
+  margin: 32px auto;
+  padding: 28px 24px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+}
+.game-access h2 {
+  margin: 16px 0 8px;
+  font-size: 26px;
+}
+.game-access p {
+  color: var(--color-muted);
+}
+.access-suits {
+  font-size: 30px;
+  letter-spacing: 5px;
+  color: var(--color-primary);
+}
+.access-suits span {
+  color: var(--game-red);
+}
+#approval-command {
+  display: block;
+  padding: 12px;
+  margin: 16px 0;
+  background: var(--color-tint);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+  overflow-wrap: anywhere;
+  user-select: all;
+  font-size: 16px;
+}
+.game-summary {
+  display: flex;
+  align-items: center;
+  gap: 6px 16px;
+  flex-wrap: wrap;
+  padding: 0 4px 12px;
+  font-size: 14px;
+}
+.game-summary p {
+  margin: 0;
+}
+#player {
+  font-weight: 600;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+#score {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+#assistance {
+  flex-basis: 100%;
+  color: var(--color-muted);
+  font-size: 13px;
+}
+.card-table {
+  background: var(--game-table);
+  border-radius: var(--radius-panel);
+  padding: 12px 8px 8px;
+  color: var(--game-face);
+}
+.upper-piles,
+.tableau-piles {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(4px, 1vw, 12px);
+}
+.upper-piles {
+  margin-bottom: 20px;
+}
+.pile {
+  min-width: 0;
+  position: relative;
+  border-radius: 7px;
+  outline-offset: 2px;
+}
+.pile.drop-target {
+  outline: 2px solid var(--game-focus);
+  background: #245c48;
+}
+.pile-label {
+  white-space: nowrap;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 12px/1 var(--font-mono);
+  color: #e1eee6;
+  padding: 0;
+  margin: 0;
+}
+.pile-slot {
+  aspect-ratio: 0.71;
+  position: relative;
+  width: 100%;
+}
+.solitaire-app .playing-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 0.71;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid #abc4b5;
+  border-radius: 5px;
+  background: var(--game-face);
+  color: #172e27;
+  box-shadow: none;
+  text-align: left;
+  overflow: hidden;
+  user-select: none;
+  cursor: pointer;
+  touch-action: none;
+  transition:
+    outline-color 120ms ease-out,
+    border-color 120ms ease-out;
+}
+.solitaire-app .playing-card.red {
+  color: var(--game-red);
+}
+.solitaire-app .playing-card:hover {
+  border-color: var(--game-focus);
+  background: var(--game-face);
+}
+.solitaire-app .playing-card:focus-visible {
+  outline: 3px solid var(--game-focus);
+  outline-offset: 1px;
+  z-index: 30;
+}
+.solitaire-app .playing-card.selected {
+  outline: 3px solid var(--game-focus);
+  outline-offset: -3px;
+}
+.solitaire-app .playing-card:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.card-corner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(14px, 3.5vw, 23px);
+  line-height: 1.15;
+  font-weight: 600;
+  padding: 3px 2px;
+}
+.card-symbol {
+  position: absolute;
+  top: 39%;
+  width: 100%;
+  text-align: center;
+  font-size: clamp(22px, 5vw, 48px);
+  line-height: 1;
+}
+.solitaire-app .card-back {
+  background: #28604f;
+  border: 1px solid #a9c5b8;
+  cursor: default;
+}
+.card-back::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #8cb29d;
+  border-radius: 3px;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent 0 6px,
+    #779c8738 6px 7px
+  );
+}
+.solitaire-app .empty-slot {
+  border: 1px dashed #86aa96;
+  color: #dbe9df;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  font-size: clamp(20px, 4vw, 38px);
+}
+.solitaire-app .empty-slot:hover {
+  background: #1d5140;
+}
+.tableau-stack {
+  position: relative;
+  min-height: 90px;
+}
+.tableau-stack .playing-card {
+  position: absolute;
+  top: var(--card-y);
+}
+.hidden-count {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  z-index: 2;
+  font-size: 11px;
+  color: #ffffff;
+  line-height: 16px;
+}
+.waste-fan .playing-card {
+  position: absolute;
+  top: 0;
+  left: var(--fan-x);
+  width: calc(100% - 10px);
+}
+.selection-status {
+  min-height: 42px;
+  margin: 18px 2px 2px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.game-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.game-controls {
+  margin-top: 14px;
+}
+.solitaire-app .button {
+  touch-action: manipulation;
+  min-height: 44px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+.solitaire-app .button:disabled {
+  cursor: default;
+}
+.table-guide {
+  margin: 12px 4px 0;
+  font-size: 13px;
+  color: var(--color-muted);
+  max-width: 640px;
+}
+.game-footer {
+  font-family: var(--font-body);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 24px 4px 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-muted);
+  font-size: 12px;
+}
+.solitaire-app dialog {
+  width: min(520px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  padding: 24px;
+  overflow-y: auto;
+  border-radius: var(--radius-panel);
+}
+.solitaire-app dialog h2 {
+  margin: 0 0 12px;
+  font-size: 24px;
+}
+#dialog-text {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+#dialog-actions {
+  position: static;
+}
+.drag-cards {
+  position: fixed;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.94;
+  transform: translate(-50%, -12px);
+}
+.drag-cards .playing-card {
+  position: absolute;
+  top: var(--card-y);
+}
+@media (min-width: 640px) {
+  .solitaire-app {
+    padding: 24px;
+  }
+  .card-table {
+    padding: 20px 16px 10px;
+  }
+  .upper-piles {
+    margin-bottom: 28px;
+  }
+}
+@media (max-width: 380px) {
+  .game-header {
+    gap: 8px;
+  }
+  .game-header h1 {
+    font-size: 21px;
+  }
+  .game-header > .button {
+    padding: 8px;
+    font-size: 12px;
+  }
+  .game-controls {
+    gap: 6px;
+  }
+  .game-controls > .button {
+    flex: 1 0 auto;
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .solitaire-app .playing-card {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .pile.drop-target,
+  .solitaire-app .playing-card.selected {
+    outline: 3px solid Highlight;
+  }
+  .solitaire-app .playing-card,
+  .solitaire-app .card-back {
+    border: 1px solid ButtonText;
+  }
+}

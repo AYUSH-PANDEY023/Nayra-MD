@@ -1,0 +1,1026 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+    />
+    <meta name="theme-color" content="#0d3a2c" />
+    <title>Solitaire · Nayra</title>
+    <style>
+      :root {
+        --felt: #17573f;
+        --felt-deep: #0d3a2c;
+        --line: rgba(255, 255, 255, 0.26);
+        --paper: #fdfcf7;
+        --ink: #14231f;
+        --red: #c02440;
+        --back: #8f2f45;
+        --gold: #f2c14e;
+        --mist: #cfe3d8;
+        --w: 48px;
+        --h: 68px;
+      }
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        overscroll-behavior: none;
+        background: var(--felt-deep);
+        color: #fff;
+        font:
+          16px/1.45 system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+      #app {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        flex-direction: column;
+        padding: env(safe-area-inset-top) env(safe-area-inset-right)
+          env(safe-area-inset-bottom) env(safe-area-inset-left);
+        background: radial-gradient(
+          circle at 50% 36%,
+          #1f7354,
+          var(--felt) 45%,
+          var(--felt-deep)
+        );
+        -webkit-user-select: none;
+        user-select: none;
+      }
+      header {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        padding: 10px 14px 6px;
+        color: var(--mist);
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+      }
+      header h1 {
+        margin: 0 auto 0 0;
+        color: #fff;
+        font-size: 18px;
+        font-weight: 700;
+      }
+      #table {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+        margin: 6px 8px 0;
+        touch-action: none;
+      }
+      .slot,
+      .card {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: var(--w);
+        height: var(--h);
+        border-radius: calc(var(--w) * 0.1);
+      }
+      .slot {
+        border: 1.5px dashed var(--line);
+        background: rgba(255, 255, 255, 0.04);
+      }
+      .slot svg {
+        position: absolute;
+        left: 28%;
+        top: 34%;
+        width: 44%;
+        fill: rgba(255, 255, 255, 0.32);
+      }
+      .slot.target {
+        border: 2.5px solid var(--gold);
+      }
+      .card {
+        background: var(--paper);
+        color: var(--ink);
+        box-shadow: 0 0 0 1px rgba(11, 42, 33, 0.75);
+        transition: transform 170ms ease-out;
+        will-change: transform;
+        cursor: pointer;
+        overflow: hidden;
+      }
+      .still .card {
+        transition: none;
+      }
+      .card.red {
+        color: var(--red);
+      }
+      .card svg {
+        position: absolute;
+        fill: currentColor;
+      }
+      .card .rank {
+        position: absolute;
+        top: calc(var(--w) * 0.03);
+        left: calc(var(--w) * 0.09);
+        font-size: calc(var(--w) * 0.4);
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.06em;
+      }
+      .card .pip {
+        top: calc(var(--w) * 0.09);
+        right: calc(var(--w) * 0.09);
+        width: calc(var(--w) * 0.28);
+      }
+      .card .suit {
+        left: 22%;
+        bottom: 9%;
+        width: 56%;
+      }
+      .card.fanned .pip {
+        top: calc(var(--w) * 0.48);
+        right: auto;
+        left: calc(var(--w) * 0.08);
+        width: calc(var(--w) * 0.22);
+      }
+      .card.down {
+        cursor: default;
+        background: var(--back);
+        background-image:
+          repeating-linear-gradient(
+            45deg,
+            transparent 0 5px,
+            rgba(243, 217, 176, 0.28) 5px 6px
+          ),
+          repeating-linear-gradient(
+            -45deg,
+            transparent 0 5px,
+            rgba(243, 217, 176, 0.28) 5px 6px
+          );
+        box-shadow:
+          inset 0 0 0 calc(var(--w) * 0.05) #e9dcc0,
+          0 0 0 1px rgba(11, 42, 33, 0.75);
+      }
+      .card.down * {
+        display: none;
+      }
+      .card.held {
+        transition: none;
+        box-shadow:
+          0 0 0 1px rgba(11, 42, 33, 0.75),
+          0 10px 22px rgba(0, 0, 0, 0.35);
+      }
+      .card.hint {
+        box-shadow: 0 0 0 3px var(--gold);
+      }
+      .card.no {
+        animation: no 240ms;
+      }
+      @keyframes no {
+        25% {
+          margin-left: -5px;
+        }
+        75% {
+          margin-left: 5px;
+        }
+      }
+      .card:focus-visible,
+      button:focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 2px;
+      }
+      #left {
+        position: absolute;
+        top: 0;
+        left: 0;
+        min-width: 28px;
+        padding: 1px 7px;
+        border-radius: 99px;
+        background: var(--felt-deep);
+        font-size: 13px;
+        font-weight: 700;
+        text-align: center;
+        pointer-events: none;
+      }
+      #say {
+        min-height: 22px;
+        margin: 2px 12px;
+        color: var(--mist);
+        font-size: 14px;
+        text-align: center;
+      }
+      nav {
+        display: flex;
+        gap: 8px;
+        padding: 6px 10px 12px;
+        max-width: 560px;
+        width: 100%;
+        margin: 0 auto;
+      }
+      button {
+        min-height: 46px;
+        border: 0;
+        border-radius: 12px;
+        padding: 8px 14px;
+        font: inherit;
+        font-weight: 600;
+        color: #fff;
+        background: rgba(0, 0, 0, 0.28);
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      nav button {
+        flex: 1;
+        min-width: 0;
+        padding: 8px 4px;
+      }
+      button:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      button.main {
+        background: var(--gold);
+        color: var(--ink);
+      }
+      #sheet {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 5000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        background: rgba(5, 24, 18, 0.66);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      #box {
+        width: 100%;
+        max-width: 420px;
+        max-height: 100%;
+        overflow: auto;
+        padding: 22px;
+        border-radius: 18px;
+        background: #0f4533;
+        -webkit-user-select: text;
+        user-select: text;
+      }
+      #box h2 {
+        margin: 0 0 8px;
+        font-size: 22px;
+      }
+      #box p,
+      #box ul {
+        margin: 0 0 12px;
+        color: #e3efe8;
+      }
+      #box ul {
+        padding-left: 20px;
+      }
+      #actions {
+        display: grid;
+        gap: 8px;
+        margin-top: 16px;
+      }
+      #blocked {
+        max-width: 420px;
+        margin: 18vh auto 0;
+        padding: 0 24px;
+        text-align: center;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .card,
+        .card.no {
+          transition: none;
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="blocked">
+      <h1>Solitaire</h1>
+      <p>
+        This preview can't run the game. Open the file in a browser such as
+        Chrome, Edge, Firefox or Safari.
+      </p>
+      <p>
+        Can't do that on this phone? Send the solitaire command to Nayra again
+        and choose “Play with buttons”.
+      </p>
+    </div>
+    <div id="app" hidden>
+      <header>
+        <h1>Solitaire</h1>
+        <span id="mode"></span>
+        <span id="moves"></span>
+        <span id="time"></span>
+      </header>
+      <main id="table" aria-label="Card table"></main>
+      <p id="say" role="status" aria-live="polite"></p>
+      <nav aria-label="Game">
+        <button id="new" type="button">New</button>
+        <button id="undo" type="button">Undo</button>
+        <button id="hint" type="button">Hint</button>
+        <button id="help" type="button">Help</button>
+        <button id="finish" class="main" type="button" hidden>Finish</button>
+      </nav>
+    </div>
+    <div
+      id="sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="title"
+      hidden
+    >
+      <div id="box">
+        <h2 id="title"></h2>
+        <div id="words"></div>
+        <div id="actions"></div>
+      </div>
+    </div>
+    <script>
+      /* RULES */
+    </script>
+    <script>
+      (function () {
+        "use strict";
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var SAVE = "nayra-solitaire";
+        var NAMES = "Ace 2 3 4 5 6 7 8 9 10 Jack Queen King".split(" ");
+        var RANKS = "A 2 3 4 5 6 7 8 9 10 J Q K".split(" ");
+        var SUITS = ["Spades", "Hearts", "Clubs", "Diamonds"];
+        var SHAPES = [
+          "M16 1C13 7 3 11 3 19C3 26 11 28 16 22C21 28 29 26 29 19C29 11 19 7 16 1ZM14 21L10 31H22L18 21Z",
+          "M16 29C12 24 2 17 2 10C2 1 12 0 16 7C20 0 30 1 30 10C30 17 20 24 16 29Z",
+          "M16 1A8 8 0 0 1 22.6 13.5A7.7 7.7 0 1 1 18 23L22 31H10L14 23A7.7 7.7 0 1 1 9.4 13.5A8 8 0 0 1 16 1Z",
+          "M16 1L30 16L16 31L2 16Z",
+        ];
+        var ARROW =
+          "M27 12A12 12 0 1 0 28 20H24.500A9 9 0 1 1 24 12L20 16H31V5Z";
+        function random(max) {
+          if (window.crypto && crypto.getRandomValues) {
+            var limit = Math.floor(4294967296 / max) * max,
+              box = new Uint32Array(1);
+            do crypto.getRandomValues(box);
+            while (box[0] >= limit);
+            return box[0] % max;
+          }
+          return Math.floor(Math.random() * max);
+        }
+        var rules = createSolitaireRules(random);
+        var table = $("table"),
+          cards = [],
+          slots = {},
+          legal = [],
+          size = {},
+          spots = {},
+          drag = null,
+          busy = false,
+          ticking = 0,
+          game = null,
+          wins = { 1: null, 3: null };
+
+        /* ---------- Drawing ---------- */
+
+        function shape(path, name) {
+          var ns = "http://www.w3.org/2000/svg",
+            svg = document.createElementNS(ns, "svg"),
+            line = document.createElementNS(ns, "path");
+          svg.setAttribute("viewBox", "0 0 32 32");
+          svg.setAttribute("aria-hidden", "true");
+          if (name) svg.setAttribute("class", name);
+          line.setAttribute("d", path);
+          svg.appendChild(line);
+          return svg;
+        }
+        function build() {
+          [
+            "S",
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "T1",
+            "T2",
+            "T3",
+            "T4",
+            "T5",
+            "T6",
+            "T7",
+          ].forEach(function (pile) {
+            var slot = document.createElement("div");
+            slot.className = "slot";
+            slot.dataset.pile = pile;
+            if (pile === "S") slot.appendChild(shape(ARROW));
+            if (pile[0] === "F") slot.appendChild(shape(SHAPES[pile[1] - 1]));
+            slots[pile] = table.appendChild(slot);
+          });
+          for (var id = 0; id < 52; id++) {
+            var card = document.createElement("div"),
+              rank = document.createElement("span"),
+              suit = Math.floor(id / 13);
+            card.className = "card" + (suit % 2 ? " red" : "");
+            card.dataset.card = id;
+            card.setAttribute("role", "button");
+            rank.className = "rank";
+            rank.textContent = RANKS[id % 13];
+            card.appendChild(rank);
+            card.appendChild(shape(SHAPES[suit], "pip"));
+            card.appendChild(shape(SHAPES[suit], "suit"));
+            cards.push(table.appendChild(card));
+          }
+          var left = document.createElement("span");
+          left.id = "left";
+          table.appendChild(left);
+        }
+        function measure() {
+          var W = table.clientWidth,
+            H = table.clientHeight;
+          var w = Math.floor(Math.min((W - 24) / 7, (H * 0.27) / 1.42, 124));
+          var gap = Math.min((W - w * 7) / 6, w * 0.32);
+          size = {
+            w: w,
+            h: Math.round(w * 1.42),
+            gap: gap,
+            left: (W - w * 7 - gap * 6) / 2,
+            H: H,
+          };
+          document.documentElement.style.setProperty("--w", w + "px");
+          document.documentElement.style.setProperty("--h", size.h + "px");
+        }
+        function column(i) {
+          return size.left + i * (size.w + size.gap);
+        }
+        function move(node, x, y, z) {
+          node.style.transform = "translate3d(" + x + "px," + y + "px,0)";
+          if (z !== undefined) node.style.zIndex = z;
+        }
+        function nameOf(id) {
+          return NAMES[id % 13] + " of " + SUITS[Math.floor(id / 13)];
+        }
+        // Where every card goes: {x, y, up, pile, count}.
+        function places() {
+          var p = game.position,
+            out = {},
+            top = size.h + Math.max(14, size.h * 0.16);
+          p.stock.forEach(function (id) {
+            out[id] = { x: column(0), y: 0, up: false, pile: "S" };
+          });
+          var fan = game.mode === 3 ? 3 : 1;
+          p.waste.forEach(function (id, i) {
+            var last = i === p.waste.length - 1,
+              step = Math.max(0, i - Math.max(0, p.waste.length - fan));
+            out[id] = {
+              x: column(1) + step * size.w * 0.36,
+              y: 0,
+              up: true,
+              pile: "W",
+              count: last ? 1 : 0,
+              fanned: !last && fan === 3,
+            };
+          });
+          p.foundations.forEach(function (pile, f) {
+            pile.forEach(function (id, i) {
+              out[id] = {
+                x: column(f + 3),
+                y: 0,
+                up: true,
+                pile: "F" + (f + 1),
+                count: i === pile.length - 1 ? 1 : 0,
+              };
+            });
+          });
+          p.tableau.forEach(function (col, t) {
+            var open = col.cards.length - col.hidden,
+              shut = Math.min(size.h * 0.13, 16),
+              room = size.H - top - size.h - col.hidden * shut - 4;
+            var step = Math.min(
+              size.h * 0.34,
+              open > 1 ? room / (open - 1) : size.h,
+            );
+            col.cards.forEach(function (id, i) {
+              var up = i >= col.hidden;
+              out[id] = {
+                x: column(t),
+                y:
+                  top +
+                  Math.min(i, col.hidden) * shut +
+                  Math.max(0, i - col.hidden) * step,
+                up: up,
+                pile: "T" + (t + 1),
+                count: up ? col.cards.length - i : 0,
+              };
+            });
+          });
+          size.top = top;
+          return out;
+        }
+        function order(id) {
+          var p = game.position,
+            spot = spots[id],
+            pile =
+              spot.pile === "S"
+                ? p.stock
+                : spot.pile === "W"
+                  ? p.waste
+                  : spot.pile[0] === "F"
+                    ? p.foundations[spot.pile[1] - 1]
+                    : p.tableau[spot.pile[1] - 1].cards;
+          return pile.indexOf(id) + 1;
+        }
+        function render() {
+          var before = spots;
+          spots = places();
+          legal = rules.usefulMoves(game.position);
+          cards.forEach(function (node, id) {
+            var spot = spots[id],
+              old = before[id],
+              moved = old && (old.x !== spot.x || old.y !== spot.y);
+            node.classList.toggle("down", !spot.up);
+            node.classList.toggle("fanned", !!spot.fanned);
+            node.classList.remove("held", "hint");
+            // A card on its way flies over the others.
+            move(node, spot.x, spot.y, order(id) + (moved ? 1000 : 0));
+            var play = spot.up && spot.count > 0;
+            node.tabIndex = play ? 0 : -1;
+            node.setAttribute("aria-hidden", String(!play));
+            node.setAttribute(
+              "aria-label",
+              spot.up ? nameOf(id) : "Face-down card",
+            );
+          });
+          setTimeout(function () {
+            if (!drag)
+              cards.forEach(function (node, id) {
+                node.style.zIndex = order(id);
+              });
+          }, 190);
+          move(slots.S, column(0), 0);
+          for (var i = 1; i < 8; i++) {
+            if (i < 5) move(slots["F" + i], column(i + 2), 0);
+            move(slots["T" + i], column(i - 1), size.top);
+          }
+          slots.S.firstChild.style.display = game.position.waste.length
+            ? ""
+            : "none";
+          var stock = game.position.stock.length;
+          $("left").hidden = !stock;
+          $("left").textContent = stock;
+          $("left").style.zIndex = 900;
+          move($("left"), column(0) + size.w / 2 - 15, size.h / 2 - 11);
+          $("mode").textContent = "Draw " + game.mode;
+          $("moves").textContent =
+            game.moves + (game.moves === 1 ? " move" : " moves");
+          clock();
+          $("undo").disabled = !game.undo.length || game.done;
+          $("hint").disabled = game.done;
+          $("finish").hidden = game.done || !rules.canFinish(game.position);
+        }
+        function time(seconds) {
+          return (
+            Math.floor(seconds / 60) + ":" + ("0" + (seconds % 60)).slice(-2)
+          );
+        }
+        function clock() {
+          $("time").textContent = time(game.seconds);
+        }
+        function say(text) {
+          $("say").textContent = text || "";
+        }
+
+        /* ---------- Playing ---------- */
+
+        function save() {
+          try {
+            localStorage.setItem(
+              SAVE,
+              JSON.stringify({
+                v: 1,
+                wins: wins,
+                game: Object.assign({}, game, { undo: game.undo.slice(-60) }),
+              }),
+            );
+          } catch (error) {
+            /* Some browsers don't let a file save anything. */
+          }
+        }
+        function load() {
+          try {
+            var saved = JSON.parse(localStorage.getItem(SAVE));
+            if (!saved || saved.v !== 1) return false;
+            wins = saved.wins || wins;
+            if (!saved.game || saved.game.done) return false;
+            [saved.game.position]
+              .concat(saved.game.undo)
+              .forEach(rules.validatePosition);
+            game = saved.game;
+            return true;
+          } catch (error) {
+            return false;
+          }
+        }
+        function begin(mode) {
+          game = {
+            mode: mode,
+            position: rules.deal(rules.shuffledDeck()),
+            undo: [],
+            moves: 0,
+            seconds: 0,
+            helped: false,
+            done: false,
+          };
+          spots = {};
+          say("Tap a card and it goes where it fits, or drag it.");
+          render();
+          save();
+        }
+        function play(action, args) {
+          var next;
+          try {
+            next = rules.transition(
+              game.position,
+              action,
+              args || [],
+              game.mode,
+            );
+          } catch (error) {
+            say(error.message);
+            return false;
+          }
+          game.undo.push(game.position);
+          game.position = next.position;
+          game.moves++;
+          say("");
+          render();
+          if (rules.won(game.position)) win();
+          else if (
+            !legal.length &&
+            !game.position.stock.length &&
+            !game.position.waste.length
+          )
+            say("No moves left. Undo or start a new game.");
+          save();
+          return true;
+        }
+        function win() {
+          game.done = true;
+          var best = wins[game.mode],
+            record = !best || game.moves < best.moves;
+          if (record && !game.helped)
+            wins[game.mode] = { moves: game.moves, seconds: game.seconds };
+          render();
+          var words = [
+            "You brought every card home in " +
+              game.moves +
+              " moves and " +
+              time(game.seconds) +
+              ".",
+          ];
+          if (record && !game.helped && best)
+            words.push("That's a new best for Draw " + game.mode + "!");
+          else if (best)
+            words.push(
+              "Your best for Draw " +
+                game.mode +
+                " is " +
+                best.moves +
+                " moves.",
+            );
+          sheet("You won! 🎉", words, newGames());
+        }
+        function undo() {
+          if (!game.undo.length || game.done) return;
+          game.position = game.undo.pop();
+          game.moves++;
+          game.helped = true;
+          say("");
+          render();
+          save();
+        }
+        function hint() {
+          var best = legal[0],
+            draw = game.position.stock.length || game.position.waste.length;
+          game.helped = true;
+          if (best && (best.score >= 5 || !draw)) {
+            cards.forEach(function (node, id) {
+              if (
+                spots[id].pile === best.from &&
+                spots[id].count > 0 &&
+                spots[id].count <= best.count
+              )
+                node.classList.add("hint");
+            });
+            glow(best.to, true);
+            setTimeout(function () {
+              glow(best.to, false);
+              cards.forEach(function (node) {
+                node.classList.remove("hint");
+              });
+            }, 1600);
+            say("Try the glowing card.");
+          } else
+            say(
+              draw
+                ? "Draw a card."
+                : "No moves left. Undo or start a new game.",
+            );
+        }
+        function glow(pile, on) {
+          slots[pile].classList.toggle("target", on);
+          cards.forEach(function (node, id) {
+            if (spots[id].pile === pile && spots[id].count === 1)
+              node.classList.toggle("hint", on);
+          });
+        }
+        function finish() {
+          if (busy || !rules.canFinish(game.position)) return;
+          busy = true;
+          (function next() {
+            var step = legal.filter(function (item) {
+              return item.to[0] === "F" && item.from[0] === "T";
+            })[0];
+            if (!step || game.done) {
+              busy = false;
+              return;
+            }
+            play("move", [step.from, step.to, "1"]);
+            setTimeout(next, 90);
+          })();
+        }
+        // A tapped card goes home if it can, or else to the best column.
+        function tap(id) {
+          var spot = spots[id];
+          if (spot.pile === "S") return play("draw");
+          if (!spot.count || spot.pile[0] === "F") return;
+          var fits = legal
+            .filter(function (item) {
+              return item.from === spot.pile && item.count === spot.count;
+            })
+            .sort(function (a, b) {
+              return (b.to[0] === "F") - (a.to[0] === "F");
+            });
+          if (fits.length)
+            return play("move", [
+              fits[0].from,
+              fits[0].to,
+              String(fits[0].count),
+            ]);
+          var node = cards[id];
+          node.classList.remove("no");
+          void node.offsetWidth;
+          node.classList.add("no");
+          say("That card has nowhere to go yet.");
+        }
+
+        /* ---------- Touch, mouse and keyboard ---------- */
+
+        function run(id) {
+          var spot = spots[id];
+          return cards
+            .map(function (node, other) {
+              return other;
+            })
+            .filter(function (other) {
+              return (
+                spots[other].pile === spot.pile &&
+                spots[other].count > 0 &&
+                spots[other].count <= spot.count
+              );
+            })
+            .sort(function (a, b) {
+              return spots[b].count - spots[a].count;
+            });
+        }
+        table.addEventListener("pointerdown", function (event) {
+          if (drag || busy || game.done || event.button > 0) return;
+          var node = event.target.closest(".card,.slot");
+          if (!node) return;
+          event.preventDefault();
+          if (node.dataset.pile === "S") return play("draw");
+          if (node.dataset.card === undefined) return;
+          var id = Number(node.dataset.card);
+          drag = {
+            id: id,
+            pointer: event.pointerId,
+            x: event.clientX,
+            y: event.clientY,
+            cards: spots[id].count > 0 ? run(id) : [],
+            moving: false,
+          };
+          try {
+            table.setPointerCapture(event.pointerId);
+          } catch (error) {
+            /* The pointer is already gone. */
+          }
+        });
+        table.addEventListener("pointermove", function (event) {
+          if (!drag || drag.pointer !== event.pointerId) return;
+          var dx = event.clientX - drag.x,
+            dy = event.clientY - drag.y;
+          if (!drag.moving && Math.abs(dx) + Math.abs(dy) < 8) return;
+          drag.moving = true;
+          drag.dx = dx;
+          drag.dy = dy;
+          drag.cards.forEach(function (id, i) {
+            cards[id].classList.add("held");
+            move(cards[id], spots[id].x + dx, spots[id].y + dy, 2000 + i);
+          });
+        });
+        function drop(event) {
+          if (!drag || drag.pointer !== event.pointerId) return;
+          var held = drag;
+          drag = null;
+          if (!held.moving) {
+            if (event.type === "pointerup") tap(held.id);
+            return;
+          }
+          if (!held.cards.length) return;
+          var from = spots[held.id],
+            x = from.x + held.dx,
+            y = from.y + held.dy,
+            best = null,
+            most = 0;
+          rules.legalMoves(game.position).forEach(function (item) {
+            if (item.from !== from.pile || item.count !== from.count) return;
+            var home = item.to[0] === "F",
+              left = column(home ? Number(item.to[1]) + 2 : item.to[1] - 1);
+            var wide = size.w - Math.abs(left - x);
+            // A column catches a card anywhere along its length.
+            var close = home
+              ? size.h - Math.abs(y)
+              : y > size.h * 0.55
+                ? size.h
+                : 0;
+            var shared = wide > 0 && close > 0 ? wide * close : 0;
+            if (shared > most) {
+              most = shared;
+              best = item;
+            }
+          });
+          if (event.type === "pointerup" && best) {
+            held.cards.forEach(function (id) {
+              cards[id].classList.remove("held");
+            });
+            play("move", [best.from, best.to, String(best.count)]);
+          } else render();
+        }
+        table.addEventListener("pointerup", drop);
+        table.addEventListener("pointercancel", drop);
+        table.addEventListener("contextmenu", function (event) {
+          event.preventDefault();
+        });
+        document.addEventListener("keydown", function (event) {
+          if (!$("sheet").hidden) {
+            if (event.key === "Escape") close();
+            return;
+          }
+          if (event.ctrlKey || event.metaKey) {
+            if (event.key === "z") undo();
+            return;
+          }
+          var node = document.activeElement;
+          if (
+            (event.key === "Enter" || event.key === " ") &&
+            node &&
+            node.dataset.card !== undefined
+          ) {
+            event.preventDefault();
+            tap(Number(node.dataset.card));
+          } else if (event.key === "d" && !busy && !game.done) play("draw");
+          else if (event.key === "u") undo();
+          else if (event.key === "h" && !game.done) hint();
+        });
+
+        /* ---------- Messages ---------- */
+
+        function close() {
+          $("sheet").hidden = true;
+          $("new").focus();
+        }
+        function sheet(title, words, actions) {
+          $("title").textContent = title;
+          var body = $("words"),
+            list = $("actions");
+          body.textContent = "";
+          list.textContent = "";
+          words.forEach(function (item) {
+            var node = document.createElement(Array.isArray(item) ? "ul" : "p");
+            if (Array.isArray(item))
+              item.forEach(function (line) {
+                var row = document.createElement("li");
+                row.textContent = line;
+                node.appendChild(row);
+              });
+            else node.textContent = item;
+            body.appendChild(node);
+          });
+          actions.concat([["Close", close]]).forEach(function (item, i) {
+            var node = document.createElement("button");
+            node.type = "button";
+            node.textContent = item[0];
+            if (!i && actions.length) node.className = "main";
+            node.addEventListener("click", function () {
+              close();
+              item[1]();
+            });
+            list.appendChild(node);
+          });
+          $("sheet").hidden = false;
+          list.firstChild.focus();
+        }
+        function newGames() {
+          return [
+            [
+              "New game · Draw 1",
+              function () {
+                begin(1);
+              },
+            ],
+            [
+              "New game · Draw 3 (harder)",
+              function () {
+                begin(3);
+              },
+            ],
+          ];
+        }
+        $("new").addEventListener("click", function () {
+          sheet(
+            "New game",
+            game.moves && !game.done
+              ? ["Your current game will end."]
+              : ["Draw 1 turns over one card at a time, Draw 3 three."],
+            newGames(),
+          );
+        });
+        $("undo").addEventListener("click", undo);
+        $("hint").addEventListener("click", hint);
+        $("finish").addEventListener("click", finish);
+        $("help").addEventListener("click", function () {
+          sheet(
+            "How to play",
+            [
+              "Bring all 52 cards home: one pile per suit, from Ace to King.",
+              [
+                "Tap a card and it goes where it fits. You can also drag it.",
+                "In the columns, a card goes on one that is one higher and the other colour, like a black 7 on a red 8.",
+                "Open cards in a row move together.",
+                "Only a King can go to an empty column.",
+                "Tap the pile to draw. When it's empty, tap it to turn it over.",
+              ],
+              "Your game stays in this browser if it lets files save.",
+            ],
+            [],
+          );
+        });
+
+        /* ---------- Start ---------- */
+
+        $("blocked").hidden = true;
+        $("app").hidden = false;
+        build();
+        measure();
+        if (load()) {
+          say("Welcome back. Your game is where you left it.");
+          render();
+        } else begin(1);
+        // Turning the phone moves everything at once, without sliding.
+        window.addEventListener("resize", function () {
+          drag = null;
+          table.classList.add("still");
+          measure();
+          spots = {};
+          render();
+          void table.offsetWidth;
+          table.classList.remove("still");
+        });
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden) save();
+        });
+        ticking = setInterval(function () {
+          if (document.hidden || game.done || !game.moves || !$("sheet").hidden)
+            return;
+          game.seconds++;
+          clock();
+        }, 1000);
+      })();
+    </script>
+  </body>
+</html>

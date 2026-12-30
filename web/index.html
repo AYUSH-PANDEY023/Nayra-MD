@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" class="nayra-console">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#0e0f14" />
+    <title>Project Nayra · Control panel</title>
+    <link rel="icon" href="/nayra-favicon.png" type="image/png" sizes="48x48" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" type="module"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to main content</a>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Project Nayra home"
+        ><img
+          class="brand-mark"
+          src="/nayra-logo.webp"
+          width="40"
+          height="40"
+          alt=""
+        /><span
+          >Project Nayra<span class="brand-tag">Control panel</span></span
+        ></a
+      >
+      <div class="header-actions">
+        <span id="identity" class="role-label" hidden></span
+        ><button id="lock" class="button quiet" hidden>Sign out</button>
+      </div>
+    </header>
+    <main id="main">
+      <section
+        id="unlock-panel"
+        class="login-layout"
+        aria-labelledby="unlock-title"
+      >
+        <div class="intro">
+          <h1>Manage your<br />WhatsApp bots</h1>
+          <p>
+            Pair accounts, review command activity and control who has access to
+            each bot.
+          </p>
+        </div>
+        <div class="panel unlock">
+          <h2 id="unlock-title">Sign in</h2>
+          <form id="unlock-form" novalidate>
+            <label for="token">Admin token</label>
+            <div class="secret-field">
+              <input
+                id="token"
+                type="password"
+                autocomplete="current-password"
+                required
+                spellcheck="false"
+                aria-describedby="token-help unlock-error"
+              /><button
+                id="show-token"
+                type="button"
+                class="button quiet"
+                aria-pressed="false"
+              >
+                Show
+              </button>
+            </div>
+            <p id="token-help" class="help">
+              The owner token is in your deployment's .env file. Tokens are
+              never saved in browser storage. Browser sign-ins are cleared when
+              the panel restarts.
+            </p>
+            <p id="unlock-error" class="field-error" role="alert"></p>
+            <button id="unlock-submit" class="button primary" type="submit">
+              Open control panel
+            </button>
+          </form>
+          <div class="security-note">
+            <span class="status-dot" aria-hidden="true"></span
+            ><span>Encrypted session storage. Scoped access.</span>
+          </div>
+        </div>
+      </section>
+      <div id="console" class="workspace" hidden>
+        <aside class="rail" aria-label="Workspace navigation">
+          <div class="session-picker">
+            <label class="small-label" for="session-select"
+              >Active session</label
+            ><select
+              id="session-select"
+              aria-describedby="session-summary"
+            ></select>
+            <button
+              id="sections-toggle"
+              class="button sections-toggle"
+              type="button"
+              aria-controls="section-nav"
+              aria-expanded="false"
+            >
+              Sections
+            </button>
+            <p id="session-summary" class="help">Loading your sessions.</p>
+          </div>
+          <nav id="section-nav" aria-label="Session sections"></nav>
+        </aside>
+        <div class="workspace-main">
+          <div class="page-heading">
+            <div>
+              <div class="heading-context">
+                <p id="view-eyebrow" class="eyebrow">Session workspace</p>
+                <span id="state" class="status-badge">Loading</span>
+              </div>
+              <h1 id="view-title" tabindex="-1">Session overview</h1>
+              <p id="view-description">
+                Connection, runtime, and recovery at a glance.
+              </p>
+            </div>
+            <div class="heading-actions">
+              <button id="add-bot" type="button" class="button primary" hidden>
+                Add bot
+              </button>
+              <a
+                id="overview-logs"
+                class="button secondary"
+                href="?view=logs"
+                hidden
+                >Open logs</a
+              >
+              <button id="refresh" class="button secondary">Refresh</button>
+            </div>
+          </div>
+          <p id="notice" class="notice" role="status" aria-live="polite"></p>
+          <p id="permission-note" class="permission-note" hidden></p>
+          <div id="view-content" aria-busy="true">
+            <div class="panel empty-state">
+              <h2>Opening your workspace</h2>
+              <p>Waiting for the control panel.</p>
+            </div>
+          </div>
+          <p id="freshness" class="freshness">Waiting for server</p>
+        </div>
+      </div>
+    </main>
+    <dialog
+      id="action-dialog"
+      aria-labelledby="dialog-title"
+      aria-describedby="dialog-description"
+    >
+      <form id="dialog-form" novalidate>
+        <span id="dialog-eyebrow" class="small-label">Review action</span>
+        <h2 id="dialog-title"></h2>
+        <p id="dialog-description"></p>
+        <div id="dialog-fields"></div>
+        <p id="dialog-error" class="field-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button id="dialog-cancel" type="button" class="button secondary">
+            Cancel</button
+          ><button
+            id="dialog-commit"
+            type="submit"
+            class="button primary"
+          ></button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

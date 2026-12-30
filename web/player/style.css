@@ -1,0 +1,67 @@
+.player-desk {
+  width: min(100% - 2rem, 52rem);
+  margin: 1.5rem auto 3rem;
+}
+.player-desk header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--color-line);
+}
+.player-desk header img {
+  border-radius: var(--radius-control);
+}
+.player-desk h1 {
+  margin: 0;
+  font: 2rem var(--font-display);
+}
+.player-desk header button {
+  margin-inline-start: auto;
+}
+.player-sheet {
+  margin-block: 0.8rem;
+  padding: var(--space-panel);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+}
+.player-sheet h2 {
+  margin-top: 0;
+  font: 1.4rem var(--font-display);
+}
+.player-sheet code {
+  display: block;
+  margin-block: 0.6rem;
+  overflow-wrap: anywhere;
+}
+.player-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.player-desk button,
+#confirm button {
+  min-height: 2.75rem;
+}
+#purchase {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 28rem;
+}
+#purchase button {
+  justify-self: start;
+  margin-top: 0.4rem;
+}
+#result {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+#confirm {
+  max-width: min(90vw, 28rem);
+}
+.player-desk [hidden] {
+  display: none !important;
+}
