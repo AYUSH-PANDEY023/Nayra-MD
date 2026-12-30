@@ -223,14 +223,16 @@ export default {
           `Default AI replies in private chats are ${mode}. The PM auto-reply list and exceptions in Settings still apply.`,
         );
       }
-      case "join":
-        if (
-          args.length !== 1 ||
-          !/^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9_-]{10,64}$/.test(args[0])
-        )
-          return reply(`Use ${prefix}join <WhatsApp group invite>`);
-        await joinGroup(args[0].split("/").at(-1));
+      case "join": {
+        const invite =
+          args.length === 1 &&
+          /^https:\/\/chat\.whatsapp\.com\/([A-Za-z0-9_-]{10,64})\/?(?:[?#]\S*)?$/.exec(
+            args[0],
+          )?.[1];
+        if (!invite) return reply(`Use ${prefix}join <WhatsApp group invite>`);
+        await joinGroup(invite);
         return reply("WhatsApp accepted the group invite.");
+      }
       case "block":
       case "unblock":
         await setContactBlocked(await targetIds(), command === "block");
