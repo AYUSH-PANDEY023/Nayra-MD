@@ -226,7 +226,7 @@ export default {
       case "join": {
         const invite =
           args.length === 1 &&
-          /^https:\/\/chat\.whatsapp\.com\/([A-Za-z0-9_-]{10,64})\/?(?:[?#]\S*)?$/.exec(
+          /^https:\/\/chat\.whatsapp\.com\/(?:invite\/)?([A-Za-z0-9_-]{10,64})\/?(?:[?#]\S*)?$/.exec(
             args[0],
           )?.[1];
         if (!invite) return reply(`Use ${prefix}join <WhatsApp group invite>`);
@@ -292,9 +292,7 @@ export default {
           "",
           ...(pages > 1 ? [`Page ${number}/${pages}`, ""] : []),
           "📛 *Please don't spam them, or you may be blocked.*",
-          process.env.SUPPORT_GROUP_URL?.trim()
-            ? `🎀 For any help, send *${prefix}support*.`
-            : `🎀 For any help, send *${prefix}help*.`,
+          `🎀 For any help, send *${prefix}support*.`,
           "💫 Thanks for using *Nayra*.",
         ].join("\n");
         return pictured(text, { mentions });

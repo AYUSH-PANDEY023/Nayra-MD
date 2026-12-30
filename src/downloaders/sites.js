@@ -449,7 +449,9 @@ async function soundcloud(source, { hosts, signal }) {
 }
 
 function videy(url) {
-  const id = url.searchParams.get("id") ?? url.pathname.split("/").at(-1);
+  const id = url.searchParams.has("id")
+    ? (url.searchParams.get("id") ?? "")
+    : (url.pathname.split("/").filter(Boolean).at(-1) ?? "");
   if (!/^[\w-]{4,40}$/.test(id))
     throw new CommandError("Send the link of one Videy video.");
   const mov = id.length === 9 && id.endsWith("2");
