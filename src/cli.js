@@ -3,6 +3,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import { parseArgs } from "node:util";
 import { createInterface } from "node:readline/promises";
 import { loadEnvironment, readPanelConfig } from "./config.js";
+import { localHost } from "./web/host.js";
 import {
   accessText,
   auditText,
@@ -122,10 +123,8 @@ async function migrate(config, session) {
 }
 
 // Talks to the running supervisor over its local address.
-function client(config) {
-  const host = ["0.0.0.0", "::"].includes(config.webHost)
-    ? "127.0.0.1"
-    : config.webHost;
+async function client(config) {
+  const host = await localHost(config.webHost);
   const address = `${host.includes(":") ? `[${host}]` : host}:${config.webPort}`;
   return async (path, data, { stream = false } = {}) => {
     let response;
@@ -250,7 +249,7 @@ async function run() {
     throw new Error("Unknown bot name. See npm run cli -- list.");
   if (action === "migrate-policy") return migrate(config, session);
 
-  const request = client(config);
+  const request = await client(config);
   const api = (path, data) => request(`/api/sessions/${session}/${path}`, data);
   const show = (data, text) =>
     console.log(

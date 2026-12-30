@@ -82,6 +82,10 @@ export class LogBuffer extends EventEmitter {
       row.reason = input.reason;
     if (/^[A-Za-z][A-Za-z0-9]{0,47}Error$|^Error$/.test(input.err?.type ?? ""))
       row.error = input.err.type;
+    if (row.event === "panel_failed") {
+      const detail = logText(input.detail, 200);
+      if (detail) row.detail = detail;
+    }
     const errorCode = diagnosticCode(input.err?.code);
     if (errorCode !== undefined) row.errorCode = errorCode;
     if (

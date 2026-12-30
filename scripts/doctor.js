@@ -4,6 +4,7 @@ import { loadEnvironment, readPanelConfig } from "../src/config.js";
 import { RuntimeSettings } from "../src/control/settings.js";
 import { openStore } from "../src/storage/index.js";
 import { ffmpegPath } from "../src/core/ffmpeg.js";
+import { localHost } from "../src/web/host.js";
 
 const exec = promisify(execFile);
 const checkTool = async (path, arg) => {
@@ -33,12 +34,7 @@ try {
     const settings = new RuntimeSettings(store, config, process.env);
     await settings.load();
     report.database.state = "reachable";
-    const host =
-      config.webHost === "0.0.0.0"
-        ? "127.0.0.1"
-        : config.webHost === "::"
-          ? "::1"
-          : config.webHost;
+    const host = await localHost(config.webHost);
     let running = [];
     if (["127.0.0.1", "::1"].includes(host)) {
       try {

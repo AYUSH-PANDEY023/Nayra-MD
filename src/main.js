@@ -7,6 +7,7 @@ import { Supervisor } from "./control/supervisor.js";
 import { Access } from "./control/access.js";
 import { Audit, LogBuffer } from "./control/logs.js";
 import { createWebServer } from "./web/server.js";
+import { listenHost } from "./web/host.js";
 import { operatorAlerts } from "./control/operator-alerts.js";
 import { resolve } from "node:path";
 import { localBuild, checkRelease } from "./core/release.js";
@@ -63,6 +64,14 @@ async function shutdown(code = 0) {
   })();
   return stopping;
 }
+// Why startup failed, without the keys and passwords an error can quote.
+function failureDetail(err) {
+  let text = String(err?.message ?? "");
+  for (const [key, value] of Object.entries(env))
+    if (/KEY|TOKEN|SECRET|PASS|_UR[IL]$/.test(key) && value.length >= 8)
+      text = text.replaceAll(value, "[hidden]");
+  return text.replace(/\/\/[^/\s@]+@/g, "//[hidden]@");
+}
 function fatal(err) {
   const event =
     {
@@ -70,7 +79,7 @@ function fatal(err) {
       NAYRA_LEASE_LOST: "panel_lease_lost",
       EADDRINUSE: "panel_port_in_use",
     }[err?.code] ?? "panel_failed";
-  logger.fatal({ err }, event);
+  logger.fatal({ err, detail: failureDetail(err) }, event);
   void shutdown(1);
 }
 process.on("SIGTERM", () => {
@@ -143,14 +152,16 @@ try {
     logs,
     logger,
   });
+  const host = await listenHost(config.webHost);
+  if (host !== config.webHost) logger.warn("panel_host_unavailable");
   await new Promise((done, reject) => {
     server.once("error", reject);
-    server.listen(config.webPort, config.webHost, done);
+    server.listen(config.webPort, host, done);
   });
   server.on("error", fatal);
   logger.info(
     {
-      address: config.webHost,
+      address: host,
       port: config.webPort,
       sessions: config.sessions.length,
     },

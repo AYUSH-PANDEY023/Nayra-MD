@@ -170,6 +170,8 @@ TRUST_PROXY=false
 ALLOW_INSECURE_HTTP=true
 ```
 
+`WEB_HOST` is an address of the server itself, not its public IP or domain. On most VPSs those belong to the provider's network, so nothing on the server can listen there. Nayra then starts anyway, keeps the dashboard on `127.0.0.1` and says so in the log. The bot and every `npm run cli` command keep working.
+
 Keep only one entry for each setting in `.env`. Restart the supervisor with `npm start`, or `npm exec pm2 -- restart ecosystem.config.cjs --update-env` if it is already managed by PM2. Allow or forward TCP port 3210 through the VPS/provider firewall, then share the URL and each person's scoped token privately. Changing these host settings requires deploying the updated code and restarting the supervisor; worker reboots alone do not apply them.
 
 **HTTP does not encrypt tokens, cookies, QR/pairing data, or panel traffic. Trusted users do not protect the connection from network interception.** Prefer HTTPS, and restrict the exposed port to trusted source IPs when possible. Enabling this option writes a warning to the terminal and owner dashboard logs. Authentication, token expiry/revocation, role/session scopes, origin checks, CSRF checks, and rate limits still apply. The setting is host-only and cannot be enabled through the dashboard.

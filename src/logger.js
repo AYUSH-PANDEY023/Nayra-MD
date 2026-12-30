@@ -97,6 +97,8 @@ const events = {
     "Cannot start: another process still holds the database lease",
   panel_lease_lost: "Stopping: database lease ownership was lost",
   panel_port_in_use: "Cannot start: the control panel port is already in use",
+  panel_host_unavailable:
+    "WEB_HOST isn't an address of this machine (a VPS's public IP or domain usually isn't), so the dashboard only answers on 127.0.0.1. The bot is not affected",
   api_request_failed: "Dashboard request failed",
   plugin_reload_failed: "Plugin refresh failed",
   plugin_reload_completed: "Plugin refresh completed",
@@ -305,6 +307,7 @@ export function formatLog(row, { color = false } = {}) {
     Number.isInteger(row.delayMs) ? `in ${row.delayMs} ms` : null,
     Number.isInteger(row.durationMs) ? `${row.durationMs} ms` : null,
     error || null,
+    row.detail,
     reason,
     Number.isInteger(row.exitCode) ? `exit ${row.exitCode}` : null,
   ]
