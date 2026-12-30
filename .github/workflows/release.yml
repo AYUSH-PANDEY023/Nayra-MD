@@ -14,7 +14,7 @@ jobs:
     env:
       TAG: v0.1.${{ github.run_number }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Package the pushed commit with its release identity

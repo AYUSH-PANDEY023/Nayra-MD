@@ -24,7 +24,7 @@ const smallCaps = (text) =>
     (char) => SMALL_CAPS[char.toLowerCase().charCodeAt(0) - 97],
   );
 
-const SECTIONS = {
+export const SECTIONS = {
   "community-workflows": ["📅", "Community workflows"],
   economy: ["💠", "Economy"],
   casino: ["🎰", "Casino"],

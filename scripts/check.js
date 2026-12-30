@@ -25,6 +25,7 @@ for (const root of [
   "scripts",
   "tests",
   "web",
+  "site",
   "plugins/builtin",
   "plugins/examples",
 ])
@@ -73,6 +74,8 @@ for (const file of [
   "web/app.js",
   "web/solitaire/game.js",
   "web/solitaire/rules.js",
+  "site/app.js",
+  "site/commands.js",
 ]) {
   const browserCode = await readFile(file, "utf8");
   assert.ok(

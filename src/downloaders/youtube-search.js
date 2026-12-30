@@ -1,15 +1,15 @@
 // Searches YouTube by reading its own results page, so it needs no API key and
 // no other website.
 import axios from "axios";
-// The light build reads this 1-2 MB page in about 10 ms. The full one takes
-// about 200 ms, and every other message waits meanwhile.
-import { load } from "cheerio/slim";
 import { GOOGLEBOT } from "../core/http.js";
 
 const SITE = "https://www.youtube.com";
 // YouTube's own filter for "Type: Video", without channels and playlists.
 const VIDEOS_ONLY = "EgIQAQ==";
-const PAGE_DATA = /^\s*var ytInitialData\s*=\s*/;
+// The page keeps its results as JSON in one script. A script always ends at the
+// first closing tag, so this needs no HTML parser.
+const PAGE_DATA =
+  /<script\b[^>]*>\s*var ytInitialData\s*=\s*([\s\S]*?);?\s*<\/script/i;
 
 const failure = (message, code, status) =>
   Object.assign(new Error(message), { code, ...(status ? { status } : {}) });
@@ -29,13 +29,8 @@ function* find(node, name) {
 
 // The search data inside a results page.
 export function pageData(html) {
-  const $ = load(html);
-  const script = $("script")
-    .toArray()
-    .map((element) => $(element).text())
-    .find((text) => PAGE_DATA.test(text));
   try {
-    return JSON.parse(script.replace(PAGE_DATA, "").replace(/;\s*$/, ""));
+    return JSON.parse(PAGE_DATA.exec(html)[1]);
   } catch {
     throw failure("YouTube sent no search results", "INVALID_RESPONSE");
   }

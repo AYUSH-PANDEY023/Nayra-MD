@@ -280,7 +280,7 @@ Use `-mp3` (aliases `-ytmp3` and `-yta`) to choose **Audio** or **Document**. Th
 
 `-yts <search terms>` lists up to five videos with titles, channels, lengths, and links; aliases are `-ytsearch` and `-youtubesearch`. Search terms in download commands select the first result. Search terms are limited to 160 characters.
 
-Search needs no API key and no other website. Nayra reads YouTube's own results page with axios and cheerio. After about five quick searches from one address, YouTube replaces that page with a robot check for around ten seconds; Nayra then asks the data source the page itself uses. Live streams and premieres are left out, because they can't be downloaded.
+Search needs no API key and no other website. Nayra reads YouTube's own results page with axios. After about five quick searches from one address, YouTube replaces that page with a robot check for around ten seconds; Nayra then asks the data source the page itself uses. Live streams and premieres are left out, because they can't be downloaded.
 
 FAA does not promise a selectable resolution or bitrate. Fallback menus therefore offer **API original quality**. For video, a status message explains when the fallback's original quality may differ. Fallback files retain the provider's MP3/MP4 format without needing local FFmpeg. Returned media URLs and redirects require public HTTPS and DNS validation with address pinning. Audio results pointing to a different YouTube video and non-media responses are rejected. Session cancellation stops the job, and a WhatsApp upload failure does not trigger another download.
 

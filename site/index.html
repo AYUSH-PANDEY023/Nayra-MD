@@ -1,0 +1,1241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nayra, a WhatsApp bot that plays along</title>
+    <meta
+      name="description"
+      content="Nayra is a self-hosted WhatsApp bot for groups: a Pokémon adventure, card collecting, games, reminders, downloads, moderation and AI chat. Run it on your own computer or server."
+    />
+    <link rel="canonical" href="https://nayra.shubhapratimbiswas.tech/" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Nayra, a WhatsApp bot that plays along"
+    />
+    <meta
+      property="og:description"
+      content="A self-hosted WhatsApp bot with 480+ commands: Pokémon, cards, games, reminders, downloads, moderation and AI chat."
+    />
+    <meta property="og:url" content="https://nayra.shubhapratimbiswas.tech/" />
+    <meta
+      property="og:image"
+      content="https://nayra.shubhapratimbiswas.tech/media/share.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="The Nayra logo: an N built from glass and metal blocks"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..600&amp;display=swap"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar">
+      <div class="wrap">
+        <a class="contact" href="#main"
+          ><img src="mark.svg" alt="" width="40" height="40" /><span
+            ><strong>Nayra</strong><span id="status">online</span></span
+          ></a
+        >
+        <nav aria-label="Main">
+          <a href="#pokemon">Pokémon</a><a href="commands/">Commands</a
+          ><a href="#guides">Guides</a><a href="#dashboard">Dashboard</a
+          ><a href="#setup">Set up</a>
+        </nav>
+        <a class="button small" href="https://github.com/FantoX/Nayra-MD"
+          >View on GitHub</a
+        >
+        <details class="menu">
+          <summary>Menu</summary>
+          <nav aria-label="Main">
+            <a href="#pokemon">Pokémon</a><a href="commands/">Commands</a
+            ><a href="#guides">Guides</a><a href="#dashboard">Dashboard</a
+            ><a href="#setup">Set up</a
+            ><a href="https://github.com/FantoX/Nayra-MD">GitHub</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="main">
+      <div class="opening">
+        <div class="wrap hero">
+          <div class="pitch">
+            <h1>A WhatsApp bot that plays along</h1>
+            <p>
+              Nayra brings a Pokémon adventure, games, reminders, downloads and
+              group rules into your chats. It runs on your own computer or
+              server.
+            </p>
+            <div class="actions">
+              <a class="button" href="#setup">Set up Nayra</a
+              ><a class="button quiet" href="#commands">Browse commands</a>
+            </div>
+          </div>
+          <section class="demo" aria-label="Try Nayra">
+            <div
+              class="thread"
+              id="thread"
+              role="log"
+              tabindex="0"
+              aria-label="Chat with Nayra"
+            >
+              <p class="day">Today</p>
+              <div class="msg out">
+                <p>Hi Nayra</p>
+                <time></time>
+              </div>
+              <div class="msg in media" id="hello">
+                <div class="clip">
+                  <video
+                    src="media/intro.mp4"
+                    poster="media/intro.webp"
+                    width="1200"
+                    height="500"
+                    muted
+                    playsinline
+                    preload="auto"
+                    role="img"
+                    aria-label="Glass and metal blocks spin apart, then snap together into the Nayra logo"
+                  ></video>
+                </div>
+                <p>Hi, I'm Nayra. Tap one of these, or type a command.</p>
+              </div>
+            </div>
+            <form class="composer" id="composer" autocomplete="off">
+              <input
+                id="words"
+                type="text"
+                maxlength="200"
+                aria-label="Message Nayra"
+                placeholder="Type a command, like -menu"
+                enterkeyhint="send"
+              /><button type="submit" aria-label="Send">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 19V5M5 12l7-7 7 7" />
+                </svg>
+              </button>
+            </form>
+            <small
+              >This is a demo chat.</small
+            >
+          </section>
+        </div>
+      </div>
+      <section class="section papered" id="pokemon">
+        <div class="wrap adventure">
+          <div class="column">
+            <div class="calm">
+              <h2>A Pokémon adventure for the whole group</h2>
+              <p class="lead">
+                Pick a starter and head out. There are 1,025 species to find,
+                eight gyms to beat and an Elite Four waiting at the end.
+              </p>
+              <p class="lead">
+                Every turn arrives as a picture with buttons, so nobody has to
+                remember a command.
+              </p>
+              <p class="lead">
+                <a href="docs/pokemon/">Read the Pokémon guide</a>
+              </p>
+            </div>
+            <div class="exchange">
+              <div class="msg out"><p>-party</p></div>
+              <div class="msg in media">
+                <div class="clip">
+                  <video
+                    src="media/party.mp4"
+                    poster="media/party.webp"
+                    width="640"
+                    height="672"
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    role="img"
+                    aria-label="A party of six fills up, then the PC shows ten more Pokémon"
+                  ></video>
+                </div>
+                <p>
+                  Trade, breed, run a tournament or join a raid with the six you
+                  bring.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="column">
+            <div class="exchange">
+              <div class="msg out"><p>-battle challenge @Dev</p></div>
+              <div class="msg in media">
+                <div class="clip">
+                  <video
+                    src="media/battle.mp4"
+                    poster="media/battle.webp"
+                    width="640"
+                    height="516"
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    role="img"
+                    aria-label="Charizard and Blastoise trade moves until a critical hit wins the battle for Mira"
+                  ></video>
+                </div>
+                <p>You both choose in secret, then the turn plays.</p>
+              </div>
+            </div>
+            <div class="exchange">
+              <div class="msg out"><p>-party 1</p></div>
+              <div class="msg in media">
+                <div class="clip">
+                  <video
+                    src="media/evolve.mp4"
+                    poster="media/evolve.webp"
+                    width="640"
+                    height="516"
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    role="img"
+                    aria-label="Charmander evolves into Charmeleon at level 16, then into Charizard at level 36"
+                  ></video>
+                </div>
+                <p>Train a Pokémon and watch it grow up.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section spoken" id="words-section">
+        <div class="wrap">
+          <h2>Say it in your own words</h2>
+          <p class="lead">
+            In a group, mention Nayra or reply to it. It works out which command
+            you mean and follows the same permissions as if you had typed it.
+          </p>
+          <ul class="pairs">
+            <li>
+              <div class="msg out"><p>What's the weather in Delhi?</p></div>
+              <div class="msg in">
+                <p><code>-weather Delhi</code></p>
+                <p>Lookups run straight away.</p>
+              </div>
+            </li>
+            <li>
+              <div class="msg out"><p>play heat waves</p></div>
+              <div class="msg in">
+                <p><code>-play heat waves</code></p>
+                <p>
+                  Simple requests skip the AI, so they work even when it's slow.
+                </p>
+              </div>
+            </li>
+            <li>
+              <div class="msg out"><p>Make this a sticker</p></div>
+              <div class="msg in">
+                <p><code>-sticker</code></p>
+                <p>It uses the photo you replied to.</p>
+              </div>
+            </li>
+            <li>
+              <div class="msg out">
+                <p>Remind me in 2 hours to drink water</p>
+              </div>
+              <div class="msg in">
+                <p><code>-remind in 2h drink water</code></p>
+                <p>
+                  Anything that changes something waits for you to tap Run it.
+                </p>
+              </div>
+            </li>
+            <li>
+              <div class="msg out">
+                <p>What did they announce at the launch today?</p>
+              </div>
+              <div class="msg in">
+                <p>Searching the web…</p>
+                <p>
+                  Nayra reads what it finds and answers with links to its
+                  sources.
+                </p>
+              </div>
+            </li>
+          </ul>
+          <p class="lead">
+            Chat replies run on Groq with your own API key. Without a key, every
+            typed command that doesn't need AI still works.
+          </p>
+        </div>
+      </section>
+
+      <section class="section papered" id="commands">
+        <div class="wrap">
+          <div class="calm">
+            <h2>More than 480 commands</h2>
+            <p class="lead">
+              Send <code>-menu</code> to see them by category. If you mistype
+              one, Nayra suggests the closest match and keeps the rest of what
+              you wrote.
+            </p>
+            <p class="lead"><a href="commands/">See every command</a></p>
+          </div>
+          <div class="finder">
+            <div
+              class="kinds calm"
+              role="tablist"
+              aria-label="Kinds of commands"
+              aria-orientation="vertical"
+              hidden
+            >
+              <button
+                type="button"
+                role="tab"
+                id="tab-ball"
+                aria-controls="kind-ball"
+                aria-selected="true"
+              >
+                Pokémon
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-cards"
+                aria-controls="kind-cards"
+                aria-selected="false"
+              >
+                Cards
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-games"
+                aria-controls="kind-games"
+                aria-selected="false"
+              >
+                Board games
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-quiz"
+                aria-controls="kind-quiz"
+                aria-selected="false"
+              >
+                Quizzes and puzzles
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-economy"
+                aria-controls="kind-economy"
+                aria-selected="false"
+              >
+                Economy
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-casino"
+                aria-controls="kind-casino"
+                aria-selected="false"
+              >
+                Casino
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-tools"
+                aria-controls="kind-tools"
+                aria-selected="false"
+              >
+                Stickers and files
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-cinema"
+                aria-controls="kind-cinema"
+                aria-selected="false"
+              >
+                Downloads
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-search"
+                aria-controls="kind-search"
+                aria-selected="false"
+              >
+                Search and lookups
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-group"
+                aria-controls="kind-group"
+                aria-selected="false"
+              >
+                Running a group
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-shield"
+                aria-controls="kind-shield"
+                aria-selected="false"
+              >
+                Moderation
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-clock"
+                aria-controls="kind-clock"
+                aria-selected="false"
+              >
+                Reminders and events
+              </button>
+            </div>
+            <div>
+              <div
+                class="kind"
+                role="tabpanel"
+                id="kind-ball"
+                aria-labelledby="tab-ball"
+              >
+                <div class="clip">
+                  <video
+                    src="media/scenes/ball.mp4"
+                    poster="media/scenes/ball.webp"
+                    width="864"
+                    height="360"
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    role="img"
+                    aria-label="Poké Balls in the grass"
+                  ></video>
+                </div>
+                <h3>Pokémon</h3>
+                <dl>
+                  <div>
+                    <dt><code>-startjourney charmander</code></dt>
+                    <dd>Pick one of 27 starters</dd>
+                  </div>
+                  <div>
+                    <dt><code>-explore</code></dt>
+                    <dd>Meet the wild Pokémon that live on your route</dd>
+                  </div>
+                  <div>
+                    <dt><code>-pgym challenge</code></dt>
+                    <dd>Fight the next gym leader for a badge</dd>
+                  </div>
+                  <div>
+                    <dt><code>-breed</code></dt>
+                    <dd>Raise an egg from two parents</dd>
+                  </div>
+                  <div>
+                    <dt><code>-raid start</code></dt>
+                    <dd>Take on a champion together</dd>
+                  </div>
+                </dl>
+              </div>
+              <div
+                class="kind"
+                role="tabpanel"
+                id="kind-cards"
+                aria-labelledby="tab-cards"
+              >
+                <div class="clip">
+                  <video
+                    src="media/scenes/cards.mp4"
+                    poster="media/scenes/cards.webp"
+                    width="864"
+                    height="360"
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    role="img"
+                    aria-label="Five collectible cards fan out"
+                  ></video>
+                </div>
+                <h3>Cards</h3>
+                <dl>
+                  <div>
+                    <dt><code>-scout</code></dt>
+                    <dd>Draw a card for 1,000 NCR, the in-game coins</dd>
+                  </div>
+                  <div>
+                    <dt><code>-deck</code></dt>
+                    <dd>See your active deck in one picture</dd>
+                  </div>
+                  <div>
+                    <dt><code>-market</code></dt>
+                    <dd>Buy cards other players have listed</dd>
+                  </div>
+                  <div>
+                    <dt><code>-tradecard</code></dt>
+                    <dd>Offer a swap to the group or to one person</dd>
+                  </div>
+                  <div>
+                    <dt><code>-auction</code></dt>
+                    <dd>Sell a card to the highest bidder</dd>
+                  </div>
+                </dl>
+              </div>
+              <div
+                class="kind"
+                role="tabpanel"
+                id="kind-games"
+                aria-labelledby="tab-games"
+              >
+                <div class="clip">
+                  <video
+                    src="media/scenes/games.mp4"
+                    poster="media/scenes/games.webp"
+                    width="864"
+                    height="360"
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    role="img"
+                    aria-label="A game controller between two chess kings"
+                  ></video>
+                </div>
+                <h3>Board games</h3>
+                <dl>
+                  <div>
+                    <dt><code>-chess challenge @Dev</code></dt>
+                    <dd>Play a full game with a picture of every move</dd>
+                  </div>
+                  <div>
+                    <dt><code>-ttt challenge @Dev</code></dt>
+                    <dd>Tic-tac-toe on one message</dd>
+                  </div>
+                  <div>
+                    <dt><code>-connect4 challenge @Dev</code></dt>
+                    <dd>Drop discs until someone gets four</dd>
+                  </div>
+                  <div>
+                    <dt><code>-solitaire</code></dt>
+                    <dd>Play with buttons, or get a file for your browser</dd>
+                  </div>
+                  <div>
+                    <dt><code>-ms</code></dt>
+                    <dd>Clear a minefield square by square</dd>
+                  </div>
+                </dl>
+              </div>
+              <div
+                class="kind"
+                role="tabpanel"
+                id="kind-quiz"
+                aria-labelledby="tab-quiz"
+              >
+                <div class="clip">
+                  <video
+                    src="media/scenes/quiz.mp4"
+                    poster="media/scenes/quiz.webp"
+                    width="864"
+                    height="360"
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    role="img"
+                    aria-label="Golden question marks and puzzle pieces"
+                  ></video>
+                </div>
+                <h3>Quizzes and puzzles</h3>
+                <dl>
+                  <div>
+                    <dt><code>-groupquiz start</code></dt>
+                    <dd>Several questions for the whole group</dd>
+                  </div>
+                  <div>
+                    <dt><code>-guesspokemon</code></dt>
+                    <dd>Name the Pokémon from its silhouette</dd>
+                  </div>
+                  <div>
+                    <dt><code>-murdercase</code></dt>
+                    <dd>Solve a detective case together</dd>
+                  </div>
+                  <div>
+                    <dt><code>-groupmaze</code></dt>
+                    <dd>Vote on every turn in a timed maze</dd>
+                  </div>
+                  <div>
+                    <dt><code>-memorygame</code></dt>
+                    <dd>Find the matching pairs</dd>
+                  </div>
+                </dl>
+              </div>
+              <div
+                class="kind"
+                role="tabpanel"
+                id="kind-economy"
+                aria-labelledby="tab-economy"
+              >
+                <div class="clip">
+                  <video
+                    src="media/scenes/economy.mp4"
+                    poster="media/scenes/economy.webp"
+                    width="864"
+                    height="360"
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    role="img"
+                    aria-label="A gold coin with the letter N"
+                  ></video>
+                </div>
+                <h3>Economy</h3>
+                <dl>
+                  <div>
+                    <dt><code>-daily</code></dt>
+                    <dd>Collect a reward and keep your streak</dd>
+                  </div>
+                  <div>
+                    <dt><code>-work</code></dt>
+                    <dd>Answer five questions for a paid shift</dd>
+                  </div>
+                  <div>
+                    <dt><code>-mine</code></dt>
+                    <dd>Dig for ore and the odd gem</dd>
+                  </div>
+                  <div>
+                    <dt><code>-fishing</code></dt>
+                    <dd>Pull, reel or let the line run</dd>
+                  </div>
+                  <div>
+                    <dt><code>-bank</code></dt>
+                    <dd>Save, borrow and earn interest in game coins</dd>
+                  </div>
+                </dl>
+              </div>
+              <div
+                class="kind"
+                role="tabpanel"
+                id="kind-casino"
+                aria-labelledby="tab-casino"
+              >
+                <div class="clip">
+                  <video
+                    src="media/scenes/casino.mp4"
+                    poster="media/scenes/casino.webp"
+                    width="864"
+                    height="360"
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    role="img"
+                    aria-label="Dice, playing cards and chips"
+                  ></video>
+                </div>
+                <h3>Casino</h3>
+                <dl>
+                  <div>
+                    <dt><code>-slot 500</code></dt>
+                    <dd>Three reels, paid in game coins only</dd>
+                  </div>
+                  <div>
+                    <dt><code>-roulette 500 red</code></dt>
+                    <dd>Bet on a colour, odd or even, or one number</dd>
+                  </div>
+                  <div>
+                    <dt><code>-poker 500</code></dt>
+                    <dd>Five cards against the house</dd>
+                  </div>
+                  <div>
+                    <dt><code>-lottery buy 3</code></dt>
+                    <dd>Tickets for the group draw</dd>
+                  </div>
+                  <div>
+                    <dt><code>-casinostats</code></dt>
+                    <dd>Your wins, losses and net result</dd>
+                  </div>
+                </dl>
+              </div>
+              <div
+                class="kind"
+                role="tabpanel"
+                id="kind-tools"
+                aria-labelledby="tab-tools"
+              >
+                <div class="clip">
+                  <video
+                    src="media/scenes/tools.mp4"
+                    poster="media/scenes/tools.webp"
+                    width="864"
+                    height="360"
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    role="img"
+                    aria-label="Turning gears and tools"
+                  ></video>
+                </div>
+                <h3>Stickers and files</h3>
+                <dl>
+                  <div>
+                    <dt><code>-sticker</code></dt>
+                    <dd>Turn a photo, GIF or video into a sticker</dd>
+                  </div>
+                  <div>
+                    <dt><code>-q</code></dt>
+                    <dd>Make a quote sticker from a message</dd>
+                  </div>
+                  <div>
+                    <dt><code>-topdf</code></dt>
+                    <dd>Turn Word, Excel or a photo into a PDF</dd>
+                  </div>
+                  <div>
+                    <dt><code>-tomp3</code></dt>
+                    <dd>Take the sound out of a video</dd>
+                  </div>
+                  <div>
+                    <dt><code>-qr</code></dt>
+                    <dd>Make a QR code from a link</dd>
+                  </div>
+                </dl>
+              </div>
+              <div
+                class="kind"
+                role="tabpanel"
+                id="kind-cinema"
+                aria-labelledby="tab-cinema"
+              >
+                <div class="clip">
+                  <video
+                    src="media/scenes/cinema.mp4"
+                    poster="media/scenes/cinema.webp"
+                    width="864"
+                    height="360"
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    role="img"
+                    aria-label="A screen, a clapperboard and a film reel"
+                  ></video>
+                </div>
+                <h3>Downloads</h3>
+                <dl>
+                  <div>
+                    <dt><code>-play neon drive</code></dt>
+                    <dd>Find a song and pick MP3 or MP4</dd>
+                  </div>
+                  <div>
+                    <dt><code>-ytdl</code></dt>
+                    <dd>Choose the quality of a YouTube video</dd>
+                  </div>
+                  <div>
+                    <dt><code>-igdl</code></dt>
+                    <dd>Save a public Instagram post or reel</dd>
+                  </div>
+                  <div>
+                    <dt><code>-tiktok</code></dt>
+                    <dd>Save a public TikTok video or photo post</dd>
+                  </div>
+                  <div>
+                    <dt><code>-pinterest</code></dt>
+                    <dd>Save a pin or search for pictures</dd>
+                  </div>
+                </dl>
+              </div>
+              <div
+                class="kind"
+                role="tabpanel"
+                id="kind-search"
+                aria-labelledby="tab-search"
+              >
+                <div class="clip">
+                  <video
+                    src="media/scenes/search.mp4"
+                    poster="media/scenes/search.webp"
+                    width="864"
+                    height="360"
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    role="img"
+                    aria-label="A magnifying glass over search results"
+                  ></video>
+                </div>
+                <h3>Search and lookups</h3>
+                <dl>
+                  <div>
+                    <dt><code>-weather Delhi</code></dt>
+                    <dd>The weather now and for three days</dd>
+                  </div>
+                  <div>
+                    <dt><code>-translate hindi Hello</code></dt>
+                    <dd>Translate text or the message you reply to</dd>
+                  </div>
+                  <div>
+                    <dt><code>-lyrics heat waves</code></dt>
+                    <dd>Find the words of a song</dd>
+                  </div>
+                  <div>
+                    <dt><code>-wiki</code></dt>
+                    <dd>A short summary of an article</dd>
+                  </div>
+                  <div>
+                    <dt><code>-currency</code></dt>
+                    <dd>Convert money at today's rates</dd>
+                  </div>
+                </dl>
+              </div>
+              <div
+                class="kind"
+                role="tabpanel"
+                id="kind-group"
+                aria-labelledby="tab-group"
+              >
+                <div class="clip">
+                  <video
+                    src="media/scenes/group.mp4"
+                    poster="media/scenes/group.webp"
+                    width="864"
+                    height="360"
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    role="img"
+                    aria-label="Five people with speech bubbles"
+                  ></video>
+                </div>
+                <h3>Running a group</h3>
+                <dl>
+                  <div>
+                    <dt><code>-welcome on</code></dt>
+                    <dd>Greet people who join</dd>
+                  </div>
+                  <div>
+                    <dt><code>-rules</code></dt>
+                    <dd>Keep the group rules one message away</dd>
+                  </div>
+                  <div>
+                    <dt><code>-savedreply</code></dt>
+                    <dd>Answer the usual questions for good</dd>
+                  </div>
+                  <div>
+                    <dt><code>-tagall</code></dt>
+                    <dd>Mention everyone, page by page</dd>
+                  </div>
+                  <div>
+                    <dt><code>-afk</code></dt>
+                    <dd>Tell people you're away</dd>
+                  </div>
+                </dl>
+              </div>
+              <div
+                class="kind"
+                role="tabpanel"
+                id="kind-shield"
+                aria-labelledby="tab-shield"
+              >
+                <div class="clip">
+                  <video
+                    src="media/scenes/shield.mp4"
+                    poster="media/scenes/shield.webp"
+                    width="864"
+                    height="360"
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    role="img"
+                    aria-label="A shield between two padlocks"
+                  ></video>
+                </div>
+                <h3>Moderation</h3>
+                <dl>
+                  <div>
+                    <dt><code>-antilink on</code></dt>
+                    <dd>Delete links from people who aren't admins</dd>
+                  </div>
+                  <div>
+                    <dt><code>-joinrequests</code></dt>
+                    <dd>Review who wants to join</dd>
+                  </div>
+                  <div>
+                    <dt><code>-modreport</code></dt>
+                    <dd>Report the message you reply to</dd>
+                  </div>
+                  <div>
+                    <dt><code>-antidel on</code></dt>
+                    <dd>Bring back text that was just deleted</dd>
+                  </div>
+                  <div>
+                    <dt><code>-close</code></dt>
+                    <dd>Let only admins write for a while</dd>
+                  </div>
+                </dl>
+              </div>
+              <div
+                class="kind"
+                role="tabpanel"
+                id="kind-clock"
+                aria-labelledby="tab-clock"
+              >
+                <div class="clip">
+                  <video
+                    src="media/scenes/clock.mp4"
+                    poster="media/scenes/clock.webp"
+                    width="864"
+                    height="360"
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    role="img"
+                    aria-label="An alarm clock, a calendar and an hourglass"
+                  ></video>
+                </div>
+                <h3>Reminders and events</h3>
+                <dl>
+                  <div>
+                    <dt><code>-remind in 2h drink water</code></dt>
+                    <dd>A nudge for you, at the right time</dd>
+                  </div>
+                  <div>
+                    <dt><code>-event list</code></dt>
+                    <dd>See what the group has planned</dd>
+                  </div>
+                  <div>
+                    <dt><code>-announce</code></dt>
+                    <dd>Schedule a message for the group</dd>
+                  </div>
+                  <div>
+                    <dt><code>-time tokyo</code></dt>
+                    <dd>The time in any city</dd>
+                  </div>
+                  <div>
+                    <dt><code>-days</code></dt>
+                    <dd>Count the days between two dates</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section spoken" id="evening">
+        <div class="wrap evening">
+          <header>
+            <h2>One Friday in a group with Nayra</h2>
+            <p class="lead">
+              Plans, games and music stay in the chat everyone already has open.
+            </p>
+            <p class="lead">
+              <a href="docs/commands/">Read how commands work</a>
+            </p>
+          </header>
+          <div class="moments">
+            <p class="day">Friday</p>
+            <div class="msg out">
+              <p>-event create 2027-01-08 21:00 Asia/Kolkata Game night</p>
+              <time>18:04</time>
+            </div>
+            <div class="msg in event" id="event">
+              <span class="sender">Nayra</span>
+              <p><strong>Game night</strong></p>
+              <p>Friday 8 January, 21:00</p>
+              <dl>
+                <div>
+                  <dt>Going</dt>
+                  <dd data-count="going">6</dd>
+                </div>
+                <div>
+                  <dt>Maybe</dt>
+                  <dd data-count="maybe">2</dd>
+                </div>
+                <div>
+                  <dt>Can't go</dt>
+                  <dd data-count="no">1</dd>
+                </div>
+              </dl>
+              <time>18:04</time>
+              <div class="options">
+                <button type="button" data-vote="going" aria-pressed="false">
+                  Going</button
+                ><button type="button" data-vote="maybe" aria-pressed="false">
+                  Maybe</button
+                ><button type="button" data-vote="no" aria-pressed="false">
+                  Can't go
+                </button>
+              </div>
+            </div>
+            <div class="msg in gap">
+              <span class="sender dev">Dev</span>
+              <p>-connect4 challenge @Mira</p>
+              <time>21:02</time>
+            </div>
+            <div class="msg in media wide">
+              <span class="sender">Nayra</span>
+              <div class="clip">
+                <video
+                  src="media/connect4.mp4"
+                  poster="media/connect4.webp"
+                  width="932"
+                  height="426"
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  role="img"
+                  aria-label="Connect Four in the chat. Mira wins with four red discs in a row"
+                ></video>
+              </div>
+              <p>Four in a row. Mira wins.</p>
+              <time>21:10</time>
+            </div>
+            <div class="msg out gap">
+              <p>-play neon drive</p>
+              <time>21:26</time>
+            </div>
+            <div class="msg in media narrow">
+              <span class="sender">Nayra</span>
+              <div class="clip">
+                <video
+                  src="media/play.mp4"
+                  poster="media/play.webp"
+                  width="576"
+                  height="534"
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  role="img"
+                  aria-label="Nayra finds Neon Drive, asks for MP3 and 192 kbps, then sends the audio"
+                ></video>
+              </div>
+              <p>
+                Pick a format and a quality, and the song lands in the chat.
+              </p>
+              <time>21:26</time>
+            </div>
+            <div class="msg in gap">
+              <span class="sender dev">Dev</span>
+              <p>Rematch next week?</p>
+              <time>23:41</time>
+            </div>
+            <div class="msg out">
+              <p>-remind in 7d book the rematch</p>
+              <time>23:42</time>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section dark" id="dashboard">
+        <div class="wrap panel">
+          <div>
+            <h2>Run every account from one private dashboard</h2>
+            <ul>
+              <li>Link an account with a QR code or a pairing code</li>
+              <li>Restart one bot while the others keep answering</li>
+              <li>Follow live logs and export daily usage</li>
+              <li>Give a helper limited access that expires</li>
+              <li>Do all of it from the terminal, if you prefer</li>
+            </ul>
+          </div>
+          <div class="clip">
+            <video
+              src="media/dashboard.mp4"
+              poster="media/dashboard.webp"
+              width="1140"
+              height="930"
+              muted
+              loop
+              playsinline
+              preload="none"
+              role="img"
+              aria-label="A tour of the dashboard: adding a bot, exporting usage, searching logs, following a chess match and changing a prefix"
+            ></video>
+          </div>
+        </div>
+      </section>
+
+      <section class="section papered" id="setup">
+        <div class="wrap">
+          <div class="calm">
+            <h2>Set it up in three steps</h2>
+            <p class="lead">
+              You need Node.js 24 or newer and a WhatsApp number to link. The
+              database is included.
+            </p>
+          </div>
+          <ol class="steps">
+            <li>
+              <div class="calm">
+                <h3>Get the project</h3>
+                <p>
+                  Or download the ZIP from
+                  <a href="https://github.com/FantoX/Nayra-MD/releases"
+                    >the latest release</a
+                  >.
+                </p>
+              </div>
+              <div class="shell">
+                <pre tabindex="0">
+git clone https://github.com/FantoX/Nayra-MD.git
+cd Nayra-MD</pre>
+                <button type="button">Copy</button>
+              </div>
+            </li>
+            <li>
+              <div class="calm">
+                <h3>Install it</h3>
+                <p>
+                  The last command writes your settings file with two fresh
+                  secrets. Keep them private.
+                </p>
+              </div>
+              <div class="shell">
+                <pre tabindex="0">
+npm ci --ignore-scripts
+npm rebuild ffmpeg-static --ignore-scripts=false
+npm run setup</pre>
+                <button type="button">Copy</button>
+              </div>
+            </li>
+            <li>
+              <div class="calm">
+                <h3>Start it and scan the code</h3>
+                <p>
+                  In WhatsApp, open Linked devices, choose Link a device and
+                  scan the QR code in your terminal.
+                </p>
+              </div>
+              <div class="shell">
+                <pre tabindex="0">npm start</pre>
+                <button type="button">Copy</button>
+              </div>
+            </li>
+          </ol>
+          <p class="caution calm">
+            <strong>Use a spare number.</strong> Nayra links as a device through
+            Baileys, an unofficial WhatsApp Web client. WhatsApp can restrict
+            numbers it takes for automated, and Nayra can't undo that.
+          </p>
+          <div class="actions">
+            <a class="button" href="docs/#quick-start">Open the full guide</a
+            ><a class="button quiet" href="docs/hosting/">Run it on a server</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section spoken" id="guides">
+        <div class="wrap">
+          <h2>Guides</h2>
+          <ul class="guides">
+            <li>
+              <a href="docs/">Full guide</a>
+              <p>
+                Installing, settings, running several accounts, backups and
+                troubleshooting
+              </p>
+            </li>
+            <li>
+              <a href="commands/">Every command</a>
+              <p>
+                All of them in one searchable list, with who can use each one
+              </p>
+            </li>
+            <li>
+              <a href="docs/commands/">Using commands</a>
+              <p>
+                First replies, finding a command and what to do when a button is
+                missing
+              </p>
+            </li>
+            <li>
+              <a href="docs/pokemon/">Pokémon</a>
+              <p>
+                The story, catching, training, breeding, trading and tournaments
+              </p>
+            </li>
+            <li>
+              <a href="docs/economy/">Economy and cards</a>
+              <p>
+                Rewards, the bank, casino odds, the group lottery and card
+                collecting
+              </p>
+            </li>
+            <li>
+              <a href="docs/solitaire/">Solitaire</a>
+              <p>Rules, buttons, saved games and the browser version</p>
+            </li>
+            <li>
+              <a href="docs/hosting/">Hosting and settings</a>
+              <p>
+                Servers, remote access, search and media providers, logs and
+                permissions
+              </p>
+            </li>
+            <li>
+              <a href="docs/plugins/">Writing plugins</a>
+              <p>Add your own commands with a single JavaScript file</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="dark foot">
+      <div class="wrap">
+        <div>
+          <strong>Project Nayra</strong>
+          <p>
+            Made by <a href="https://github.com/FantoX">FantoX</a>. You may
+            change it, rename it and share it, as long as the credit stays.
+          </p>
+        </div>
+        <nav aria-label="Project links">
+          <a href="https://github.com/FantoX/Nayra-MD">Source code</a
+          ><a href="https://github.com/FantoX/Nayra-MD/releases">Releases</a
+          ><a href="commands/">Every command</a><a href="docs/">Full guide</a
+          ><a href="docs/plugins/">Write a plugin</a
+          ><a href="docs/#credits-and-usage-rights">Credits and usage rights</a>
+        </nav>
+        <p class="legal">
+          Nayra is an independent project with no affiliation to WhatsApp or
+          Meta. Pokémon and Pokémon character names are trademarks of Nintendo,
+          and the game here is an unofficial fan project that uses data and
+          artwork from PokéAPI. Names in the examples are made up.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

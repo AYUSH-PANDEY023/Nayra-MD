@@ -6,15 +6,23 @@ jobs:
   core:
     runs-on: ubuntu-latest
     strategy:
+      # A problem on one Node version must not hide the result of the other.
+      fail-fast: false
       matrix:
         node: [24, 26]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "${{ matrix.node }}"
           cache: npm
       - run: npm ci --ignore-scripts
       # Basic checks only: the tests/ folder is not published to GitHub.
       - run: npm run check
-      - run: npm audit --omit=dev
+  # Reads package-lock.json only, so it runs once instead of per Node version.
+  # Smaller advisories still arrive through Dependabot without failing a push.
+  packages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm audit --omit=dev --audit-level=high
