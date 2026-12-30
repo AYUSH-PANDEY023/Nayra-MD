@@ -2,6 +2,7 @@
   "name": "nayra-md",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "A feature-rich WhatsApp bot with installable plugins, Pokémon, Card and other games, multiple accounts, and a private admin console.",
   "type": "module",
   "engines": {
@@ -21,8 +22,8 @@
     "prompt:seal": "node scripts/prompt.js seal",
     "prompt:open": "node scripts/prompt.js open",
     "benchmark": "node --expose-gc scripts/benchmark.js",
-    "format": "prettier --write src scripts tests web site plugins/builtin plugins/examples *.json *.md docs/*.md *.cjs .github",
-    "format:check": "prettier --check src scripts tests web site plugins/builtin plugins/examples *.json *.md docs/*.md *.cjs .github"
+    "format": "prettier --write --no-error-on-unmatched-pattern src scripts tests web site plugins/builtin plugins/examples *.json *.md docs/*.md *.cjs .github",
+    "format:check": "prettier --check --no-error-on-unmatched-pattern src scripts tests web site plugins/builtin plugins/examples *.json *.md docs/*.md *.cjs .github"
   },
   "dependencies": {
     "@mdgate/containers": "0.6.26",

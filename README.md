@@ -14,6 +14,7 @@
 <p align="center">
   <a href="https://github.com/FantoX/Nayra-MD/actions/workflows/ci.yml"><img src="https://github.com/FantoX/Nayra-MD/actions/workflows/ci.yml/badge.svg?branch=main" alt="Verify Nayra on main" /></a>
   <a href="https://github.com/FantoX/Nayra-MD/releases"><img src="https://img.shields.io/badge/GitHub-Releases-5145CD?logo=github&amp;logoColor=white" alt="GitHub Releases" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-28734F" alt="MIT License" /></a>
   <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-24%2B-28734F?logo=nodedotjs&amp;logoColor=white" alt="Node.js 24 or newer" /></a>
   <a href="#multiple-accounts-and-pm2"><img src="https://img.shields.io/badge/PM2-Fork_mode-293454?logo=pm2&amp;logoColor=white" alt="PM2 in fork mode" /></a>
 </p>
@@ -576,21 +577,17 @@ Quote stickers use [Google Noto Emoji](https://github.com/googlefonts/noto-emoji
 
 ### Modify, rebrand and redistribute
 
-You may use, modify, rebrand and redistribute the Nayra source code, in original or changed form, if every copy or derived project meets these conditions:
+Nayra's own code is open source under the [MIT License](LICENSE). You may use, change, rebrand, share and sell it. The one condition is that every copy, or substantial part of one, keeps the copyright line for [FantoX](https://github.com/FantoX) and the text of the license.
 
-1. **Credit FantoX.** State that Project Nayra was originally developed and is owned by [FantoX](https://github.com/FantoX).
-2. **Link the main repository.** Include the URL of the original project: [https://github.com/FantoX/Nayra-MD](https://github.com/FantoX/Nayra-MD).
-3. **Make the credit visible.** Put it in your project's README or main documentation, where users of your version can find it. Rebranding the bot's name, menus or visuals is allowed, but the credit must remain.
-4. **Keep existing notices.** Don't remove the credits and license notices that come with the code, including the third-party attributions above.
-5. **Don't claim endorsement.** Your version is your own project. Don't present it as the official Nayra or as maintained or endorsed by FantoX unless FantoX agrees.
-
-Copy this notice into your README to meet the credit requirement:
+If you build on Nayra, please also show the credit where people can see it, such as your README:
 
 ```md
-Based on [Project Nayra](https://github.com/FantoX/Nayra-MD), originally developed and owned by [FantoX](https://github.com/FantoX).
+Based on [Project Nayra](https://github.com/FantoX/Nayra-MD), originally developed by [FantoX](https://github.com/FantoX).
 ```
 
-This permission covers Nayra's own code only. Third-party code, data and artwork, including the Pokémon, Mazoku and emoji material above, keep their own terms. The code is provided as is, without warranty of any kind. FantoX is not liable for any damage, account bans or data loss that result from using it.
+Your version is your own project, so please don't present it as the official Nayra or as endorsed by FantoX.
+
+The MIT License covers Nayra's own code only. Third-party code, data and artwork, including the Pokémon, Mazoku and emoji material above, keep their own terms. The code comes without a warranty, and FantoX is not liable for damage, account bans or data loss that result from using it.
 
 ## Index
 
@@ -607,5 +604,40 @@ This permission covers Nayra's own code only. Third-party code, data and artwork
 | [Control panel](#control-panel)                                                                             | [Backup and recovery](#backup-and-recovery)                    | [Credits and usage rights](#credits-and-usage-rights)                                                     |
 | [Dashboard permissions](#who-can-do-what)                                                                   | [Updates and troubleshooting](#updates-and-troubleshooting)    | [PokéAPI credit](#pokémon-and-pokéapi) · [Mazoku and fair use](#mazoku-cards-and-fair-use)                |
 |                                                                                                             | [Release history](https://github.com/FantoX/Nayra-MD/releases) | [Modify, rebrand and redistribute](#modify-rebrand-and-redistribute)                                      |
+
+<h2 align="center">Contributors</h2>
+
+<table align="center">
+  <tr>
+    <td align="center" width="260">
+      <a href="https://github.com/FantoX"><img src="https://github.com/FantoX.png?size=240" width="120" alt="FantoX" /></a><br />
+      <a href="https://github.com/FantoX"><strong>FantoX</strong></a><br />
+      Owner, main developer, maintainer
+    </td>
+    <td align="center" width="260">
+      <a href="https://github.com/AYUSH-PANDEY023"><img src="https://github.com/AYUSH-PANDEY023.png?size=240" width="120" alt="Ayush Pandey" /></a><br />
+      <a href="https://github.com/AYUSH-PANDEY023"><strong>Ayush Pandey</strong></a><br />
+      Support developer, ideas, testing
+    </td>
+  </tr>
+</table>
+
+<h3 align="center">You're welcome here too 👋</h3>
+
+<p align="center">
+  Nayra gets better with every person who joins in, and your first pull request is as welcome as your hundredth.<br />
+  Fix a bug, write a plugin, improve a guide or tell us what your group is missing.
+</p>
+
+<p align="center">
+  <a href="https://github.com/FantoX/Nayra-MD/issues"><strong>Report a bug or share an idea</strong></a> ·
+  <a href="docs/CONTRIBUTING.md"><strong>Write a plugin</strong></a> ·
+  <a href="https://github.com/FantoX/Nayra-MD/pulls"><strong>Open a pull request</strong></a>
+</p>
+
+<p align="center">
+  Planning something big? Open an issue first so we can work it out together.<br />
+  Before you send a pull request, run <code>npm run check</code> and <code>npm run format:check</code>. Thank you for helping! 💜
+</p>
 
 <p align="center"><a href="#top"><strong>Back to top ↑</strong></a></p>
